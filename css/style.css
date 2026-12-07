@@ -33,7 +33,10 @@ code {
 }
 .nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 6px 24px rgba(17, 24, 39, .04); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.nav-logo { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; text-decoration: none; }
+.nav-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+.logo-name { font-weight: 800; font-size: 1.02rem; letter-spacing: .02em; color: var(--text); }
+.logo-sub { font-size: .62rem; font-weight: 600; letter-spacing: .32em; color: var(--accent); }
 .nav-links { display: flex; gap: 30px; }
 .nav-links a { position: relative; text-decoration: none; font-size: .92rem; color: var(--sub); transition: color .2s; }
 .nav-links a::after {
@@ -84,9 +87,44 @@ body[data-photo="off"] .profile-photo { display: none; }
 .section-title { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.03em; margin-bottom: 48px; }
 
 /* ───────── 기술 스택 ───────── */
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px; }
-.skill-card { border-top: 1px solid var(--text); padding-top: 18px; }
-.skill-card h3 { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sub); margin-bottom: 14px; }
+/* 자기소개: 왼쪽 큰 글 카드 + 오른쪽 강점 카드 */
+#about { background: var(--soft); }
+.section-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .24em; color: var(--accent); margin-bottom: 12px; }
+.section-title.about-title { margin-bottom: 14px; line-height: 1.35; }
+.section-lead { color: var(--sub); font-size: 1.05rem; margin-bottom: 44px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.about-main, .about-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 10px 30px rgba(17, 24, 39, .05);
+}
+.about-main { padding: 36px 34px; }
+.about-main p { color: #374151; font-size: 1rem; line-height: 1.9; }
+.about-main p + p { margin-top: 18px; }
+.about-main b { color: var(--accent); font-weight: 700; }
+.about-side { display: grid; gap: 14px; }
+.about-card { padding: 22px 24px; }
+.about-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; }
+.about-card p { font-size: .9rem; color: var(--sub); line-height: 1.75; }
+.about-main.reveal, .about-card.reveal { transform: translateY(56px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.about-main.reveal.in, .about-card.reveal.in { transform: none; }
+
+/* 기술 스택: 연한 배경 위 흰 카드, 스크롤하면 하나씩 떠오름 */
+#skills { background: var(--soft); }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.skill-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 28px 26px 30px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, .05);
+}
+.skill-card h3 { font-size: 1.08rem; font-weight: 700; letter-spacing: -.01em; color: var(--text); margin-bottom: 16px; }
+.skill-card .chips { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.skill-card .chips li {
+  font-size: .88rem; line-height: 1.4; padding: 7px 14px; border-radius: 999px;
+  background: #f8faff; border: 1px solid #e3e8f4; color: #374151;
+}
+.edu-school { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.edu-detail { font-size: .9rem; color: var(--sub); line-height: 1.7; }
+.skill-card.reveal { transform: translateY(56px); transition: opacity .9s var(--ease), transform .9s var(--ease), box-shadow .3s; }
+.skill-card.reveal.in { transform: none; }
+.skill-card.reveal.in:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(30, 58, 138, .10); transition-delay: 0s; }
 .chips { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .chips li { font-size: .97rem; }
 
@@ -144,16 +182,71 @@ body[data-photo="off"] .profile-photo { display: none; }
 .point-card li + li { margin-top: 10px; }
 .point-card strong { font-weight: 600; }
 
-/* 문제와 해결 */
+/* 본문 설명 */
 .story { margin-top: 80px; }
 .story h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
 .story > p { margin-top: 10px; color: var(--sub); max-width: 760px; }
-.ts { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: .95rem; }
-.ts th { text-align: left; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); padding: 0 16px 12px 0; border-bottom: 1px solid var(--text); }
-.ts td { padding: 22px 16px 22px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.ts td:first-child { font-weight: 600; }
-.ts th:nth-child(1) { width: 36%; }
-.ts th:nth-child(2) { width: 32%; }
+
+/* 서비스 소개 · 동작 과정 · 선택 이유 */
+.project-head + .story { margin-top: 56px; }
+.story > p { line-height: 1.85; }
+.story > p b { color: var(--text); font-weight: 600; }
+.steps { list-style: none; counter-reset: step; margin-top: 28px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 44px 190px 1fr; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(step, decimal-leading-zero); font-size: .85rem; font-weight: 700; color: var(--accent); }
+.steps strong { font-weight: 700; }
+.steps p { font-size: .96rem; color: var(--sub); }
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 40px; margin-top: 28px; }
+.why div { border-top: 1px solid var(--line); padding-top: 16px; }
+.why dt { font-weight: 700; margin-bottom: 6px; }
+.why dd { font-size: .95rem; color: var(--sub); line-height: 1.75; }
+
+/* 내가 만든 기능: 사진 + 설명 */
+.mine-list { display: grid; gap: 24px; margin-top: 32px; }
+.mine-item { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 48px; align-items: center; padding: 40px 48px; background: var(--soft); border-radius: 28px; }
+.mine-media { display: flex; justify-content: center; align-items: flex-start; gap: 20px; }
+.mine-media figure { margin: 0; flex: 0 1 210px; min-width: 0; }
+.mine-media img { display: block; width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; background: #fff; border-radius: 22px; box-shadow: 0 24px 48px -18px rgba(17, 24, 39, .3), 0 0 0 1px rgba(17, 24, 39, .05); }
+.mine-media figcaption { margin-top: 14px; font-size: .84rem; color: var(--sub); text-align: center; }
+.mine-item.wide .mine-media { flex-direction: column; align-items: center; }
+.mine-item.wide .mine-media figure { flex: none; width: 100%; }
+.mine-item.wide .mine-media img { aspect-ratio: auto; border-radius: 16px; }
+.mine-num { font-size: .85rem; font-weight: 700; color: var(--accent); }
+.mine-text h4 { margin-top: 4px; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+.mine-desc { margin-top: 12px; color: var(--sub); line-height: 1.8; }
+.mine-label { display: inline-block; margin-top: 22px; padding: 3px 11px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff; background: var(--accent); }
+.mine-text ul { list-style: none; margin-top: 12px; }
+.mine-text li { position: relative; padding-left: 16px; font-size: .96rem; }
+.mine-text li::before { content: ""; position: absolute; left: 0; top: .78em; width: 6px; height: 1.5px; background: var(--faint); }
+.mine-text li + li { margin-top: 8px; }
+.mine-code { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; font-size: .88rem; }
+.mine-code code { background: #fff; overflow-wrap: anywhere; }
+
+/* 트러블 슈팅: 왼쪽 상황·해결·알게 된 점, 오른쪽 변경 전 → 후 */
+.trouble { margin-top: 96px; }
+.tr-head { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.2; color: var(--accent); }
+.tr-lead { margin-top: 10px; color: var(--sub); max-width: 760px; }
+.tr-item { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 56px 0; border-bottom: 1px solid var(--line); }
+.tr-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.tr-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.tr-title h4 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.35; }
+.tr-title span { padding: 5px 16px; border-radius: 999px; font-size: .85rem; font-weight: 700; color: #fff; background: var(--accent); white-space: nowrap; }
+.tr-text h5 { margin-top: 26px; font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; }
+.tr-text h5 + p { margin-top: 6px; font-size: .97rem; line-height: 1.8; color: #374151; }
+.tr-visual { min-width: 0; }
+.tr-cap { margin-bottom: 8px; font-size: .8rem; font-weight: 700; color: var(--faint); }
+.tr-cap.after { color: var(--accent); }
+.tr-visual pre { padding: 18px 20px; border-radius: 14px; background: #1e1e1e; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tr-visual pre code { padding: 0; background: none; color: #e5e7eb; font-size: .78rem; line-height: 1.7; }
+.tr-visual > img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+.tr-crop { overflow: hidden; aspect-ratio: 16 / 12; border-radius: 14px; border: 1px solid var(--line); }
+.tr-crop img { width: 100%; }
+.tr-num { padding: 24px; border-radius: 14px; background: var(--soft); text-align: center; }
+.tr-num b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+.tr-num span { font-size: .85rem; color: var(--sub); }
+.tr-cap.after + .tr-num b { color: var(--accent); }
+.tr-arrow { display: block; width: 44px; height: 44px; margin: 14px auto 2px; fill: none; stroke: var(--text); stroke-width: 3; }
 
 /* 개선 전/후 */
 .ba-web { display: grid; grid-template-columns: 150px 150px 1fr; gap: 40px 28px; align-items: center; margin-top: 36px; }
@@ -176,7 +269,7 @@ body[data-photo="off"] .profile-photo { display: none; }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .skill-card.reveal, .about-main.reveal, .about-card.reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -188,15 +281,18 @@ body[data-photo="off"] .profile-photo { display: none; }
   .hero-grid { flex-direction: column; align-items: flex-start; gap: 36px; }
   .profile-photo { order: 0; width: 132px; height: 165px; border-radius: 16px; }
   .section { padding: 88px 0; }
+  .skills-grid { grid-template-columns: 1fr; gap: 14px; }
+  .about-grid { grid-template-columns: 1fr; gap: 14px; }
+  .about-main { padding: 26px 22px; }
+  .skill-card { padding: 22px 20px 24px; border-radius: 18px; }
   .media-row, .media-row.two, .media-row.four { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 28px; gap: 20px; border-radius: 20px; }
   .ba-web { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
   .ba-text { grid-column: 1 / -1; margin-bottom: 12px; }
-  .ts thead { display: none; }
-  .ts tr { display: block; border-bottom: 1px solid var(--line); padding: 14px 0; }
-  .ts td { display: block; border: 0; padding: 4px 0; }
-  .ts td:nth-child(1)::before { content: "문제  "; font-weight: 700; color: #b91c1c; }
-  .ts td:nth-child(2)::before { content: "원인  "; font-weight: 700; color: var(--sub); }
-  .ts td:nth-child(3)::before { content: "해결  "; font-weight: 700; color: #047857; }
+  .tr-item { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0; }
+  .tr-title h4 { font-size: 1.35rem; }
+  .mine-item { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 22px; border-radius: 20px; }
+  .steps li { grid-template-columns: 40px 1fr; }
+  .steps p { grid-column: 2; margin-top: 4px; }
 }
 
 /* ───────── 인쇄 ───────── */
@@ -206,6 +302,7 @@ body[data-photo="off"] .profile-photo { display: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero { padding: 0 0 16px; background: none; }
   .section { padding: 18px 0; }
+  .mine-item, .steps li, .why div, .tr-item { break-inside: avoid; }
   .media-row { padding: 12px; margin-top: 14px; }
   .media-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 12px; }
   .profile-photo { display: none; }
