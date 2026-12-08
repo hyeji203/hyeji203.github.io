@@ -22,7 +22,7 @@
     <nav class="nav-links">
       <a href="#about">소개</a>
       <a href="#skills">기술</a>
-      <a href="#safemate">프로젝트</a>
+      <a href="#projects">프로젝트</a>
       <a href="#contact">연락처</a>
     </nav>
   </div>
@@ -33,19 +33,24 @@
 <!-- ───────────── 소개 ───────────── -->
 <section class="hero">
   <div class="container hero-grid">
-    <!-- 사진: ?photo=off 면 숨김. 인쇄(PDF)에서는 기본으로 숨기고 ?photo=on 일 때만 표시 (블라인드 채용 대비) -->
-    <img class="profile-photo" src="assets/profile/profile.jpg" alt="신혜지 프로필 사진" width="192" height="240">
     <div class="hero-text">
     <p class="eyebrow">웹 · 앱 개발자 지원</p>
     <h1>웹과 앱 서비스를 만드는<br>개발자 <span class="accent">신혜지</span>입니다.</h1>
     <p class="hero-sub">
-      3년간 웹과 앱 서비스를 직접 만들며 서버, 데이터베이스, 화면까지 전 과정을 다뤄 왔습니다.
-      사용자가 실제로 겪는 불편을 기술로 풀어내는 개발자로 성장하고 싶습니다.
+      3년간 웹과 앱을 만들며 화면, 서버, 데이터베이스를 두루 다뤘습니다.<br>
+      사용자의 불편을 기술로 해결하는 개발자가 되고 싶습니다.
     </p>
     <div class="hero-links">
       <a class="btn primary" href="https://github.com/hyeji203" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="#contact">연락하기</a>
     </div>
+    </div>
+    <!-- 캐릭터와 대표 화면: 화면을 누르면 해당 프로젝트로 이동. 인쇄(PDF)에서는 숨김 -->
+    <div class="hero-visual">
+      <img class="hero-character" src="assets/profile/character.webp" alt="노트북을 든 신혜지 캐릭터" width="800" height="1070">
+      <a class="hero-phone p1" href="#safemate"><img src="assets/safemate-map/route_compare.png" alt="" width="780" height="1688"><span>도와줘, 맵!</span></a>
+      <a class="hero-phone p2" href="#refrigerator"><img src="assets/refrigerator-app/after_recipe.png" alt="" width="780" height="1688"><span>냉장고 요리사</span></a>
+      <a class="hero-phone p3" href="#delay"><img src="assets/delay-detective/17_result.png" alt="" width="780" height="1688"><span>Delay Detective</span></a>
     </div>
   </div>
 </section>
@@ -54,32 +59,23 @@
 <section id="about" class="section">
   <div class="container">
     <p class="section-kicker">ABOUT</p>
-    <h2 class="section-title about-title">화면부터 서버까지, 끝까지 만들어 보는 개발자</h2>
-    <p class="section-lead">기능 하나를 맡으면 데이터, 서버, 화면을 한 흐름으로 이어서 완성합니다.</p>
+    <h2 class="section-title about-title">신혜지 <span lang="en">HYEJI SHIN</span></h2>
+    <div class="about-text">
+      <p>저는 기능 하나를 맡으면 <b>데이터부터 서버, 화면까지 직접 연결해 완성하는 개발자</b>입니다. 맡은 부분만 따로 보기보다 전체 흐름을 이해하려고 합니다. 그래야 문제가 생겼을 때 원인을 정확히 찾고, 팀원과도 같은 그림을 보며 이야기할 수 있다고 생각합니다.</p>
+      <p>기능이 동작하는 것만으로는 완성이라고 생각하지 않습니다. 만든 결과를 실제 서비스와 비교하고, 사용자 입장에서 다시 써 보며 불편한 점을 찾아 고쳐 왔습니다. 앞으로도 <b>만든 기능이 실제로 잘 쓰이는지 끝까지 확인하는 개발자</b>가 되겠습니다.</p>
+    </div>
     <div class="about-grid">
-      <div class="about-main">
-        <p>졸업작품 <b>도와줘, 맵!</b>에서 지도와 경로 탐색을 맡아, OpenStreetMap·공공데이터 가공부터 Spring Boot 경로 계산 서버, React 지도 화면까지 직접 만들었습니다.</p>
-        <p>계산된 경로를 실제 지도 서비스와 비교하며 실제 길과 다르게 가는 곳을 하나씩 찾아 고쳤고, 나중에는 이 비교를 자동으로 해 주는 검증 도구를 만들어 37개 구간을 점검했습니다.</p>
-        <p>팀 프로젝트로 만든 <b>냉장고 요리사</b> 앱은 프로젝트가 끝난 뒤에도 사용성 평가 기준으로 13개 화면을 점검하고, 우선순위가 높은 문제부터 직접 고쳤습니다.</p>
-        <p>기술을 고를 때는 대안을 비교한 문서를 남기고, 기능별 브랜치와 Pull Request로 팀과 코드를 맞춰 갑니다. 만든 기능이 실제로 잘 쓰이는지 끝까지 확인하는 개발자가 되고 싶습니다.</p>
+      <div class="about-card">
+        <h3>처음부터 끝까지 구현</h3>
+        <p><b>도와줘, 맵!</b>의 경로 탐색을 맡아 지도 데이터, 경로 계산 서버, 지도 화면을 만들었습니다.</p>
       </div>
-      <div class="about-side">
-        <div class="about-card">
-          <h3>화면부터 서버까지</h3>
-          <p>React·Flutter 화면과 Spring Boot 서버, MySQL·Oracle DB를 기능 단위로 연결해 만듭니다.</p>
-        </div>
-        <div class="about-card">
-          <h3>데이터를 직접 만드는 개발자</h3>
-          <p>Python으로 도로망과 공공데이터를 가공해, 서비스에 필요한 데이터를 직접 준비합니다.</p>
-        </div>
-        <div class="about-card">
-          <h3>비교하고 검증하는 습관</h3>
-          <p>결과를 기준과 비교해 원인을 찾고, 고친 뒤에는 수치로 다시 확인합니다.</p>
-        </div>
-        <div class="about-card">
-          <h3>사용자 관점의 개선</h3>
-          <p>사용성 평가로 불편한 점을 찾고, 우선순위를 정해 하나씩 고칩니다.</p>
-        </div>
+      <div class="about-card">
+        <h3>결과를 직접 검증</h3>
+        <p>실제 지도 서비스와 경로를 비교하는 도구를 만들어 <b>37개 구간</b>을 점검했습니다.</p>
+      </div>
+      <div class="about-card">
+        <h3>사용자 관점의 개선</h3>
+        <p><b>냉장고 요리사</b>의 13개 화면을 평가하고, 불편이 큰 문제부터 고쳤습니다.</p>
       </div>
     </div>
   </div>
@@ -131,6 +127,18 @@
     </div>
   </div>
 </section>
+
+<!-- ───────────── 프로젝트: 탭을 누르면 해당 프로젝트만 표시 (js/main.js) ───────────── -->
+<section id="projects" class="section projects">
+  <div class="container">
+    <h2 class="section-title">프로젝트</h2>
+    <div class="project-box">
+      <nav class="project-tabs" aria-label="프로젝트 선택">
+        <a href="#safemate">도와줘, 맵!</a>
+        <a href="#refrigerator">냉장고 요리사</a>
+        <a href="#delay">Delay Detective</a>
+      </nav>
+      <div class="project-panels">
 
 <!-- ───────────── 프로젝트 1: safemate-map (대표) ───────────── -->
 <section id="safemate" class="section project featured">
@@ -700,6 +708,7 @@ if (extracted == null) {
         <div><dt>스택</dt><dd>Flutter · Provider · Hive · Firebase · Groq(Llama 3.3) · Playwright</dd></div>
       </dl>
       <div class="links">
+        <a href="demo/delay-detective/" target="_blank" rel="noopener">직접 체험하기</a>
         <a href="https://github.com/hyeji203/delay-detective" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -877,6 +886,11 @@ final dueDay = DateTime(
 return dueDay.isBefore(today);</code></pre>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+      </div>
     </div>
   </div>
 </section>

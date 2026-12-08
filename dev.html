@@ -25,7 +25,7 @@
     .tr-pair img { width: 100%; border: 1px solid #bbb; }
   </style>
 </head>
-<!-- PDF용 A4 6쪽 (웹 포트폴리오 요약). 사진은 기본 표시, ?photo=off 이면 숨김 -->
+<!-- PDF용 A4 6쪽 (웹 포트폴리오 요약) -->
 <body>
 
 <!-- 1쪽 -->
@@ -35,7 +35,6 @@
       <h1>신혜지 포트폴리오</h1>
       <p class="contact">컴퓨터소프트웨어학과 · <a href="mailto:shinhyeji203@gmail.com">shinhyeji203@gmail.com</a> · <a href="https://hyeji203.github.io">hyeji203.github.io</a></p>
     </div>
-    <img class="profile-photo" src="assets/profile/profile.jpg" alt="신혜지 프로필 사진">
   </header>
 
   <a class="site-box" href="https://hyeji203.github.io">
@@ -241,11 +240,5 @@
   <p class="page-no">6</p>
 </section>
 
-<script>
-  (function () {
-    var v = new URLSearchParams(location.search).get('photo');
-    if (v === 'off') document.body.dataset.photo = 'off';
-  })();
-</script>
 </body>
 </html>
