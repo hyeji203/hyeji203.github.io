@@ -6,8 +6,26 @@
   <title>신혜지 포트폴리오</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/sales.css">
+  <style>
+    /* 이 문서에서만 쓰는 배치 */
+    .links { font-size: 8.5pt; color: #555; margin-top: 2mm; }
+    .links a { color: #1f3a8a; text-decoration: none; }
+    h2 { margin-top: 5.5mm; }
+    p + table { margin-top: 2mm; }
+    .overview td:nth-child(3) { white-space: nowrap; }
+    .row-shots { margin: 4mm 0 5mm; }
+    .row-shots.four { grid-template-columns: repeat(4, 33mm); gap: 8mm; }
+    .row-shots.three { grid-template-columns: repeat(3, 27mm); gap: 12mm; }
+    .fix.tr th:nth-child(1) { width: 36%; } .fix.tr th:nth-child(2) { width: 34%; }
+    .row-shots.small { grid-template-columns: repeat(4, 25mm); gap: 13mm; margin: 3mm 0 0; }
+    .row-shots.small img { aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; }
+    .page:has(.small) th, .page:has(.small) td { padding: 1.2mm 2.5mm; }
+    .ba { grid-template-columns: 26mm 26mm 1fr; gap: 4mm 5mm; }
+    .tr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 2mm; }
+    .tr-pair img { width: 100%; border: 1px solid #bbb; }
+  </style>
 </head>
-<!-- 과제 제출용 A4 4쪽 (개발 중심). 사진은 기본 표시, ?photo=off 이면 숨김 -->
+<!-- PDF용 A4 6쪽 (웹 포트폴리오 요약). 사진은 기본 표시, ?photo=off 이면 숨김 -->
 <body>
 
 <!-- 1쪽 -->
@@ -40,7 +58,7 @@
     <tbody>
       <tr><td>도와줘, 맵! (졸업작품)</td><td>밤길에 덜 위험한 경로를 안내하는 웹 지도 서비스</td><td>2026.09 ~ 12</td><td>3명</td><td>React, Spring Boot, MySQL</td></tr>
       <tr><td>냉장고 요리사</td><td>냉장고 사진으로 재료를 인식해 레시피를 추천하는 앱</td><td>2026.05 ~ 11</td><td>3명, 개선은 개인</td><td>Flutter, Spring Boot, Oracle</td></tr>
-      <tr><td>Delay Detective</td><td>미루는 일의 이유를 묻고 작게 나눠 주는 할 일 앱</td><td>2026.05 ~ 06</td><td>개인 (수업 과제)</td><td>Flutter, Firebase, Hive</td></tr>
+      <tr><td>Delay Detective</td><td>미루는 일의 이유를 묻고 작게 나눠 주는 할 일 앱</td><td>2026.05 ~ 06</td><td>개인</td><td>Flutter, Firebase, Hive</td></tr>
     </tbody>
   </table>
 
@@ -52,9 +70,10 @@
     <tr><th>테스트 · 도구</th><td>Playwright, Git · GitHub, Claude Code</td></tr>
   </table>
 
-  <h2>자격증</h2>
+  <h2>학력 · 자격증</h2>
   <table class="plain">
-    <tr><th>취득</th><td>SQLD (SQL 개발자, 한국데이터산업진흥원)<br>AWS Certified AI Practitioner (2026.09)</td></tr>
+    <tr><th>학력</th><td>신구대학교 컴퓨터소프트웨어학과 (2024 ~ 2027)</td></tr>
+    <tr><th>자격증</th><td>SQLD (SQL 개발자, 한국데이터산업진흥원)<br>AWS Certified AI Practitioner (2026.09)</td></tr>
     <tr><th>진행 중</th><td>정보처리산업기사 필기 합격 (2026.05), 실기 결과 대기</td></tr>
   </table>
 
@@ -66,58 +85,103 @@
   <p class="label">프로젝트 1</p>
   <h2 class="title">도와줘, 맵!</h2>
   <p class="meta">졸업작품 · 3인 팀 · 2026.09 ~ 12 · React, Spring Boot, MySQL, WebSocket, Python</p>
+  <p class="links">GitHub: <a href="https://github.com/hyeji203/safemate-map">github.com/hyeji203/safemate-map</a></p>
 
   <h3>어떤 서비스인가</h3>
-  <p>가로등 공공데이터와 사용자 위험 제보로 도로마다 위험도를 계산해, 최단경로와 덜 위험한 경로(안심경로)를 같이 보여주는 웹 지도 서비스입니다.</p>
-
-  <h3>제가 맡은 부분: 지도와 경로 탐색</h3>
-  <ul>
-    <li><b>데이터</b> OpenStreetMap 도로 데이터(교차로 약 3,630개, 도로 약 5,890개)와 성남시 보안등 데이터를 Python으로 가공했습니다. 서버가 켜질 때 CSV를 DB에 넣고, 파일이 바뀐 경우에만 다시 넣습니다.</li>
-    <li><b>서버</b> 같은 다익스트라 알고리즘에 비용 계산만 다르게 넣어 두 경로를 한 번에 구합니다. 안심 비용은 도보 비용 × (1 + 2.0 × 위험도)이고, 도보 비용은 도로 종류별로 다르게(보행자길 0.9배 ~ 큰 차도 2.0배, 계단 2.5배) 정했습니다.</li>
-    <li><b>실시간</b> 보고 있는 경로 50m 안에 새 제보가 들어오거나 지워지면 경로를 다시 계산하고, 계산하는 동안에는 기존 경로를 유지합니다. SOS 알림은 약 500m 격자 주변 9칸의 채널에만 보내 근처 사용자에게만 전달합니다.</li>
-    <li><b>검증</b> 티맵 보행자 경로와 거리·횡단 횟수·모양을 비교하는 Python 도구로 이상한 경로를 자동으로 찾았습니다.</li>
-    <li><b>화면</b> 카카오맵에 두 경로를 실제 도로 모양대로 그리고, 장소 검색, 출발/도착 지정, 경로 비교 카드를 만들었습니다. 지하철역이면 빠른 출구와 계단·에스컬레이터 여부도 안내합니다.</li>
-  </ul>
+  <p>가로등 공공데이터와 사용자의 위험 제보로 밤길 위험도를 계산해, 최단경로와 덜 위험한 안심경로를 함께 보여 주는 웹 지도 서비스입니다.</p>
 
   <div class="row-shots four">
-    <figure><img class="phone" src="assets/safemate-map/place_search.png" alt="장소 검색"><figcaption>① 목적지 검색</figcaption></figure>
-    <figure><img class="phone" src="assets/safemate-map/place_card.png" alt="출발·도착 지정"><figcaption>② 출발·도착 지정</figcaption></figure>
-    <figure><img class="phone" src="assets/safemate-map/route_overview.png" alt="전체 경로"><figcaption>③ 전체 경로</figcaption></figure>
-    <figure><img class="phone" src="assets/safemate-map/route_compare.png" alt="경로 비교"><figcaption>④ 안심·최단 비교</figcaption></figure>
+    <figure><img class="phone" src="assets/safemate-map/place_search.png" alt="① 목적지 검색"><figcaption>① 목적지 검색</figcaption></figure>
+    <figure><img class="phone" src="assets/safemate-map/place_card.png" alt="② 출발·도착 지정"><figcaption>② 출발·도착 지정</figcaption></figure>
+    <figure><img class="phone" src="assets/safemate-map/route_overview.png" alt="③ 전체 경로"><figcaption>③ 전체 경로</figcaption></figure>
+    <figure><img class="phone" src="assets/safemate-map/route_compare.png" alt="④ 안심·최단 비교"><figcaption>④ 안심·최단 비교</figcaption></figure>
   </div>
 
-  <h3>개발하면서 겪은 문제와 해결</h3>
-  <table class="fix">
-    <thead><tr><th>문제</th><th>원인</th><th>해결</th></tr></thead>
-    <tbody>
-      <tr><td>학교 쪽으로 가는 경로가 남쪽 교차로까지 크게 돌아서 나왔습니다. 카카오맵에서는 바로 건너가는 길이었습니다.</td>
-          <td>공개 지도 데이터(OpenStreetMap)에서 학교 안 도로와 큰길이 끊겨 있었습니다.</td>
-          <td>횡단보도 건너편 15m 안에 끊긴 길이 있으면 이어 주도록 했습니다. 경로가 600m에서 466m로 줄었습니다.</td></tr>
-      <tr><td>위험 제보 1건 때문에 15m 옆 학교 도로 120m 전체가 위험 구간이 되어, 안심경로가 돌아갔습니다.</td>
-          <td>제보 위치에서 25m 안에 있는 모든 길에 위험도를 반영하고 있었습니다.</td>
-          <td>제보 위치에서 가장 가까운 길에만 반영하도록 바꿨습니다.</td></tr>
-      <tr><td>한 번만 건너면 되는 길을 대각선으로 건넜다가 되돌아 건너는 경로가 있었습니다.</td>
-          <td>떨어진 횡단보도까지 갔다 오는 비용이 너무 크게 잡혀 있었습니다.</td>
-          <td>티맵 경로와 비교하는 검증 도구로 37개 구간을 점검해 고쳤습니다. 31개 구간이 티맵과 같아졌습니다.</td></tr>
-    </tbody>
+  <h3>기여한 부분</h3>
+  <p>3인 팀에서 <b>지도와 경로 탐색, SOS 긴급 알림</b>을 맡아 데이터 가공부터 서버, 화면까지 만들었습니다.</p>
+  <table class="plain">
+    <tr><th>경로 계산</th><td>다익스트라 기반 경로 서버와 길별 위험도 계산식 설계, 두 경로 비교 화면 개발</td></tr>
+    <tr><th>보도·횡단보도 경로</th><td>사람이 실제로 걷는 보도로 안내하고, 길을 건너는 위치를 정하는 로직 개발</td></tr>
+    <tr><th>지하철 출구 안내</th><td>출구별 경로를 비교해 가장 빠른 출구 안내</td></tr>
+    <tr><th>SOS 긴급 알림</th><td>반경 500m 안의 사용자에게만 보내는 WebSocket 알림 서버와 화면 개발</td></tr>
+    <tr><th>지도 데이터</th><td>OpenStreetMap과 공공데이터를 Python으로 가공해 도로망·가로등·보행망 생성</td></tr>
+    <tr><th>경로 검증 도구</th><td>티맵 보행자 경로와 자동으로 비교해 이상한 구간을 찾는 Python 도구 개발</td></tr>
   </table>
-
-  <h3>팀 진행 방식</h3>
-  <p>기능별(지도·경로 / 제보 / 마이페이지)로 역할을 나눠 각자 화면부터 서버까지 맡았고, 기능별 브랜치와 Pull Request로 코드를 합쳤습니다.</p>
   <p class="page-no">2</p>
 </section>
 
 <!-- 3쪽 -->
 <section class="page">
+  <p class="label">프로젝트 1 · 도와줘, 맵!</p>
+
+  <h3>핵심 구현</h3>
+  <ul>
+    <li><b>안심경로</b> 같은 다익스트라에 비용만 다르게 넣어 두 경로를 한 번에 구합니다. 안심 비용은 도보 비용 × (1 + 2.0 × 위험도)입니다.</li>
+    <li><b>실시간 반영</b> 보고 있는 경로 50m 안에 새 제보가 올라오거나 지워지면 안심경로를 다시 찾습니다.</li>
+    <li><b>위치를 모으지 않는 SOS</b> 받는 사람의 위치를 서버에 저장하지 않도록 지도를 칸으로 나눠 알리고, 정확한 거리는 받는 기기에서 판단합니다.</li>
+  </ul>
+
+  <h3>트러블 슈팅</h3>
+  <table class="fix tr">
+    <thead><tr><th>문제</th><th>해결</th><th>알게 된 점</th></tr></thead>
+    <tbody>
+      <tr><td><b>횡단보도를 여러 번 건너는 경로</b><br>한 번만 건너면 되는 길을 건넜다가 되돌아 건넜고, 경로가 맞는지 판단할 기준도 없었습니다.</td><td>티맵과 비교하는 검증 도구로 37개 구간을 점검하고 횡단 비용과 빠진 횡단보도를 고쳐, 31개 구간이 티맵과 같게 나왔습니다.</td><td>기준을 정하고 검증을 자동화하면 마음 놓고 고칠 수 있다는 것을 배웠습니다.</td></tr>
+      <tr><td><b>4초 넘게 걸리는 위험도 계산</b><br>경로를 요청할 때마다 길 약 1.2만 개를 가로등 약 4,600개와 하나하나 비교했습니다.</td><td>가로등과 제보를 약 50m 격자 칸에 나눠 담고, 길 주변 칸에 있는 것만 비교했습니다.</td><td>하지 않아도 될 계산을 줄이는 것이 효과적이라는 것을 배웠습니다.</td></tr>
+      <tr><td><b>보도를 벗어나는 경로</b><br>도로 가운데 선만 있는 데이터로 보도 위치를 추정해, 복잡한 교차로에서 엉뚱한 곳에 그려졌습니다.</td><td>보도와 횡단보도를 잇는 보행망을 Python으로 직접 만들어 도로망 위에 덮어썼습니다.</td><td>필요한 데이터가 없을 때는 직접 만드는 것이 더 확실할 수 있다는 것을 배웠습니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>보행망 데이터 변경 전과 후 (단대오거리)</h3>
+  <div class="tr-pair"><figure><img src="assets/safemate-map/tr_centerline.png" alt="변경 전 데이터"><figcaption>변경 전: 도로 가운데 선만 있는 데이터</figcaption></figure><figure><img src="assets/safemate-map/mine_sidewalk.png" alt="변경 후 보행망"><figcaption>변경 후: 보도(남색)와 건너는 곳(주황색)을 이은 보행망</figcaption></figure></div>
+  <p class="page-no">3</p>
+</section>
+
+<!-- 4쪽 -->
+<section class="page">
   <p class="label">프로젝트 2</p>
   <h2 class="title">냉장고 요리사</h2>
-  <p class="meta">3인 팀으로 개발(2026.05 ~ 06) 후 수업 과제로 개선(2026.06 ~ 11) · Flutter, Spring Boot, Spring Security(JWT), Oracle, Gemini</p>
+  <p class="meta">3인 팀으로 개발(2026.05 ~ 06) 후 개인 개선(2026.06 ~ 11) · Flutter, Spring Boot, Spring Security(JWT), Oracle, Gemini</p>
+  <p class="links">GitHub: <a href="https://github.com/hyeji203/refrigerator-app-personal">github.com/hyeji203/refrigerator-app-personal</a> · <a href="https://github.com/hyeji203/refrigerator-app">github.com/hyeji203/refrigerator-app</a></p>
 
-  <h3>개선 과정</h3>
-  <p>다른 과목에서 기존 앱의 개선점을 찾아 직접 개선하는 과제가 있어서, 팀 프로젝트로 만들었던 이 앱을 대상으로 정했습니다.
-    닐슨의 사용성 평가 기준(휴리스틱)으로 13개 화면을 평가해 문제점과 개선 방안을 정리하고, 우선순위가 높은 1~8번을 개인 저장소에서 고쳤습니다.</p>
+  <h3>어떤 서비스인가</h3>
+  <p>냉장고 사진을 찍으면 AI가 재료를 인식하고, 알레르기를 고려해 레시피를 추천하는 모바일 앱입니다. 3인 팀으로 완성한 뒤, 사용자 입장에서 다시 평가하고 고치는 작업을 혼자 이어서 했습니다.</p>
 
-  <h3>개선 전과 후</h3>
+  <div class="row-shots four small">
+    <figure><img class="phone" src="assets/refrigerator-app/after_scan.png" alt="① 냉장고 사진 스캔"><figcaption>① 냉장고 사진 스캔</figcaption></figure>
+    <figure><img class="phone" src="assets/refrigerator-app/mine_list.png" alt="② 재료 목록"><figcaption>② 재료 목록</figcaption></figure>
+    <figure><img class="phone" src="assets/refrigerator-app/after_recipe.png" alt="③ 레시피 상세"><figcaption>③ 레시피 상세</figcaption></figure>
+    <figure><img class="phone" src="assets/refrigerator-app/after_allergy.png" alt="④ 알레르기 선택"><figcaption>④ 알레르기 선택</figcaption></figure>
+  </div>
+
+  <h3>기여한 부분</h3>
+  <p><b>앱의 첫 버전을 화면부터 서버까지</b> 만들었고, 팀 프로젝트가 끝난 뒤에도 개인 저장소에서 기능을 추가하고 고쳤습니다.</p>
+  <table class="plain">
+    <tr><th>AI 레시피 추천</th><td>레시피 목록·상세 화면과 추천 서버 개발, 보유·부족 재료 표시</td></tr>
+    <tr><th>냉장고 사진 스캔</th><td>Gemini Vision 재료 인식 서버와 스캔 화면 개발. 사용자가 확인한 뒤 저장</td></tr>
+    <tr><th>알레르기 맞춤 추천</th><td>목록에서 고르는 화면과, 알레르기 16종의 관련 재료까지 거르는 서버 로직 개발</td></tr>
+    <tr><th>재료 목록</th><td>임박순·이름순·최근순 정렬, 유통기한 임박 배지, 같은 재료 묶음 표시</td></tr>
+    <tr><th>회원가입·계정 찾기</th><td>실시간 입력 검증과 중복 확인, 이메일 인증코드로 아이디·비밀번호 찾기</td></tr>
+  </table>
+
+  <h3>트러블 슈팅</h3>
+  <table class="fix tr">
+    <thead><tr><th>문제</th><th>해결</th><th>알게 된 점</th></tr></thead>
+    <tbody>
+      <tr><td><b>AI가 추천하는 알레르기 재료</b><br>빼 달라고 지시해도 AI가 항상 따른다고 보장할 수 없었고, "우유"만 막으면 치즈나 버터를 놓쳤습니다.</td><td>추천 재료에서 먼저 빼고, AI에게 지시하고, 받은 레시피를 서버에서 다시 거르는 3단계로 막았습니다.</td><td>AI의 응답은 그대로 믿지 않고 코드로 한 번 더 확인해야 한다는 것을 배웠습니다.</td></tr>
+      <tr><td><b>지워지지 않는 예전 레시피</b><br>자동 정리를 넣었지만, 북마크 값이 비어 있는(NULL) 기존 데이터가 조회에서 빠졌습니다.</td><td>값이 0이거나 NULL인 레시피를 모두 찾도록 조회 조건을 고쳤습니다.</td><td>새 데이터뿐 아니라 이미 쌓인 데이터도 확인해야 한다는 것을 배웠습니다.</td></tr>
+      <tr><td><b>영상과 다른 레시피</b><br>AI 레시피에 요리 이름으로 검색한 영상을 붙여서, 영상과 재료·조리법이 달랐습니다.</td><td>영상 설명란을 먼저 확인하고, 없으면 Gemini가 영상을 분석해 레시피를 다시 정리하게 했습니다.</td><td>외부 서비스는 실패할 수 있으므로 대신 보여 줄 것을 준비해야 한다는 것을 배웠습니다.</td></tr>
+    </tbody>
+  </table>
+  <p class="page-no">4</p>
+</section>
+
+<!-- 5쪽 -->
+<section class="page">
+  <p class="label">프로젝트 2 · 냉장고 요리사</p>
+
+  <h3>사용성 평가 후 개선</h3>
+  <p>닐슨의 사용성 평가 기준(휴리스틱)으로 13개 화면을 평가하고, 우선순위가 높은 8가지를 앱 화면과 서버 API를 함께 수정해 고쳤습니다. 아래는 그중 3가지입니다.</p>
+
   <div class="ba">
     <figure><img class="phone" src="assets/refrigerator-app/before_scan.png" alt="개선 전 스캔 화면"><figcaption>개선 전</figcaption></figure>
     <figure><img class="phone" src="assets/refrigerator-app/after_scan.png" alt="개선 후 스캔 화면"><figcaption>개선 후</figcaption></figure>
@@ -138,56 +202,43 @@
       <p><b>수정</b> 냉장고 재료와 비교해 보유·부족을 표시하고, 부족한 재료를 버튼 하나로 장바구니에 담게 했습니다.</p>
     </div>
   </div>
-
-  <h3>구현 내용</h3>
-  <ul>
-    <li><b>AI 재료 인식</b> 사진을 Gemini Vision으로 분석하되, 결과를 바로 저장하지 않고 사용자가 확인·수정한 뒤 저장하도록 했습니다.</li>
-    <li><b>알레르기 매칭</b> "게, 밀, 콩, 굴" 같은 한 글자 재료는 다른 재료 이름에 섞여 잘못 걸리기 쉬워서, 재료 이름 맨 앞에 올 때만 걸리도록 했습니다.</li>
-    <li><b>레시피 정리</b> 북마크하지 않은 추천 레시피는 15개까지만 남도록 자동으로 정리합니다.</li>
-    <li><b>그 밖에</b> JWT 로그인, 아이디·이메일 실시간 중복 확인, 유통기한 임박 알림(3일·1일 전)과 목록 정렬을 만들었습니다.</li>
-  </ul>
-  <p class="page-no">3</p>
+  <p class="page-no">5</p>
 </section>
 
-<!-- 4쪽 -->
+<!-- 6쪽 -->
 <section class="page">
   <p class="label">프로젝트 3</p>
   <h2 class="title">Delay Detective</h2>
-  <p class="meta">수업 과제 · 개인 · 2026.05 ~ 06 (6주) · Flutter, Provider, Hive, Firebase, Groq, Playwright · AI 코딩 도구 활용</p>
+  <p class="meta">개인 프로젝트 · 2026.05 ~ 06 (6주) · Flutter, Provider, Hive, Firebase, Groq, Playwright · AI 코딩 도구 활용</p>
+  <p class="links">GitHub: <a href="https://github.com/hyeji203/delay-detective">github.com/hyeji203/delay-detective</a></p>
 
-  <p>AI 코딩 도구(Claude Code)를 활용해 앱을 개발하는 수업 과제로 만든 프로젝트입니다. 코드와 문서 초안은 AI가 만들었고,
-    저는 AI에게 작업을 나눠 지시하고, 결과물을 검토해 기술을 결정하고, 앱을 직접 실행·테스트하며 고칠 부분을 찾았습니다.</p>
+  <h3>어떤 서비스인가</h3>
+  <p>미루고 있는 일을 찾아 AI가 이유를 세 번 묻고, 답변을 바탕으로 바로 시작할 수 있는 작은 할 일로 나눠 주는 앱입니다.</p>
 
-  <div class="row-shots">
-    <figure><img class="phone" src="assets/delay-detective/02_home.png" alt="홈 캘린더 화면"><figcaption>홈 화면</figcaption></figure>
-    <figure><img class="phone" src="assets/delay-detective/10_interview.png" alt="미루는 이유를 묻는 AI 인터뷰 화면"><figcaption>미루는 이유를 묻는 인터뷰</figcaption></figure>
-    <figure><img class="phone" src="assets/delay-detective/17_result.png" alt="분석 결과와 작은 할 일 목록"><figcaption>분석 결과와 작게 나눈 할 일</figcaption></figure>
+  <div class="row-shots three">
+    <figure><img class="phone" src="assets/delay-detective/07_tasklist.png" alt="① 마감이 지난 할 일 표시"><figcaption>① 마감이 지난 할 일 표시</figcaption></figure>
+    <figure><img class="phone" src="assets/delay-detective/15_q3.png" alt="② 이유를 묻는 AI 인터뷰"><figcaption>② 이유를 묻는 AI 인터뷰</figcaption></figure>
+    <figure><img class="phone" src="assets/delay-detective/17_result.png" alt="③ 작게 나눈 할 일"><figcaption>③ 작게 나눈 할 일</figcaption></figure>
   </div>
 
-  <h3>주요 구조</h3>
-  <ul>
-    <li><b>인터넷 없이도 동작</b> 변경 내용을 먼저 기기 안(Hive)에 저장하고 대기열에 쌓아 두었다가, 연결되면 Firebase로 올립니다. 실패하면 다음 연결 때 다시 시도합니다.</li>
-    <li><b>기기 간 충돌 처리</b> 같은 할 일이 두 기기에서 수정되면 수정 시각을 비교해 나중 것을 남깁니다. 단위 테스트로 확인했습니다.</li>
-    <li><b>기술 선택 문서</b> 프레임워크, 상태 관리, 저장 방식을 고를 때 대안을 비교한 문서(ADR)를 남겼습니다. 저장 방식은 4가지 대안을 비교해 Firebase + 기기 내 저장을 골랐습니다.</li>
-    <li><b>코드 구조</b> domain / data / application / presentation 계층으로 나눴습니다.</li>
-  </ul>
+  <h3>기여한 부분</h3>
+  <p>코드 작성에는 AI 코딩 도구(Claude Code)를 사용했고, 저는 <b>작업을 나눠 지시하고, 기술을 결정하고, 직접 실행해 문제를 찾는 일</b>을 맡았습니다.</p>
+  <table class="plain">
+    <tr><th>지연 감지</th><td>마감일 다음 날부터 지연으로 보도록 기준을 정리하고 감지 오류 3건 수정</td></tr>
+    <tr><th>AI 인터뷰</th><td>질문을 3번으로 제한하고 결과를 JSON으로 받는 흐름 적용</td></tr>
+    <tr><th>기술 선택</th><td>프레임워크, 상태 관리, 저장 방식의 대안을 비교한 문서(ADR) 3건 작성</td></tr>
+  </table>
 
-  <h3>개발하면서 겪은 문제와 해결</h3>
-  <table class="fix">
-    <thead><tr><th>문제</th><th>원인</th><th>해결</th></tr></thead>
+  <h3>트러블 슈팅</h3>
+  <table class="fix tr">
+    <thead><tr><th>문제</th><th>해결</th><th>알게 된 점</th></tr></thead>
     <tbody>
-      <tr><td>자동화 테스트(Playwright)에서 할 일 제목을 입력한 뒤 아래쪽 저장 버튼을 눌러도 반응이 없었습니다.</td>
-          <td>Flutter Web은 화면을 캔버스에 그리는데, 글자를 입력하는 동안 숨겨진 입력창이 포커스를 잡고 있어서 본문 클릭이 앱에 전달되지 않았습니다.</td>
-          <td>입력 후에도 눌리는 상단 바에 저장 버튼을 추가하고, 채팅 입력은 Enter로 보낼 수 있게 바꿨습니다.</td></tr>
-      <tr><td>AI 응답에 한자·일본어·러시아어가 섞여 나오는 경우가 있었습니다.</td>
-          <td>사용한 언어 모델이 한국어 답변 중간에 다른 언어를 섞어 쓰는 경우가 있었습니다.</td>
-          <td>응답을 받은 뒤 한국어가 아닌 문자를 지우는 처리를 넣었습니다.</td></tr>
-      <tr><td>오늘이 마감인 할 일이 자정이 지나자마자 '지연'으로 표시되고, 앱을 다시 켜면 지연 표시가 사라졌습니다.</td>
-          <td>마감을 날짜가 아니라 현재 시각과 비교했고, 바뀐 지연 상태를 기기에 저장하지 않았습니다.</td>
-          <td>날짜 단위로 비교하고, 바뀐 상태를 기기(Hive)에 저장하도록 했습니다. 지난 날짜로 추가한 할 일도 바로 확인합니다.</td></tr>
+      <tr><td><b>눌리지 않는 저장 버튼</b><br>자동화 테스트에서 글자를 입력한 뒤에는 숨겨진 입력창이 포커스를 잡아 저장 버튼이 눌리지 않았습니다.</td><td>입력 후에도 눌리는 상단 바에 저장 버튼을 추가했습니다.</td><td>도구의 동작 원리까지 알아야 원인을 찾을 수 있다는 것을 배웠습니다.</td></tr>
+      <tr><td><b>외국어가 섞인 AI 응답</b><br>한국어 답변에 한자, 일본어, 러시아어가 섞여 나왔습니다.</td><td>프롬프트에 규칙을 넣고, 한국어가 아닌 문자를 지우는 처리를 추가했습니다.</td><td>AI 기능에는 결과를 다듬는 처리가 함께 필요하다는 것을 배웠습니다.</td></tr>
+      <tr><td><b>하루 일찍 뜨는 지연 표시</b><br>마감을 시각까지 비교해, 마감 당일 자정이 지나자마자 지연으로 표시되었습니다.</td><td>날짜 단위로 비교해 마감일 다음 날부터 지연으로 보도록 고쳤습니다.</td><td>당연해 보이는 말도 코드로 옮길 때는 기준을 정확히 정해야 한다는 것을 배웠습니다.</td></tr>
     </tbody>
   </table>
-  <p class="page-no">4</p>
+  <p class="page-no">6</p>
 </section>
 
 <script>
