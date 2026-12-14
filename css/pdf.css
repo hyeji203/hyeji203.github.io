@@ -322,3 +322,6 @@ code { font: 7.8pt "Consolas", monospace; color: var(--navy); background: var(--
 .me { margin-top: 10mm; }
 .works li { padding: 4mm 0; }
 .order { margin-top: 11mm; }
+.me { margin-top: 7mm; }
+.works li { padding: 4.8mm 0; }
+.works li { padding: 5.4mm 0; }

@@ -2,7 +2,7 @@
 (function () {
   const TARGET = 24;   // 남겨 둘 여백(px)
   const MAX_LH = 1.2; // 줄 간격 최대 배율
-  const MAX_GAP = 34;  // 덩어리 사이에 더할 최대 간격(px)
+  const MAX_GAP = 48;  // 덩어리 사이에 더할 최대 간격(px)
   const TEXT = 'p, li, td, th, dd, dt, figcaption, .tr-card > div';
 
   function spare(pg) {
@@ -27,7 +27,7 @@
       return isNaN(lh) ? 1.5 : lh / fs;
     });
     // 쪽 맨 위 머리(첫 두 덩어리)와 쪽 번호를 뺀 나머지 덩어리 사이에 간격을 고르게 나눈다
-    const secs = [...pg.children].filter((el, i) => i >= 2 && !el.classList.contains('foot'));
+    const secs = [...pg.children].filter((el, i) => i >= 2 && !el.classList.contains('foot') && !el.classList.contains('me') && !(el.previousElementSibling && el.previousElementSibling.matches('h3.sec')));
     const secBase = secs.map(el => parseFloat(getComputedStyle(el).marginTop) || 0);
     const apply = (k, gap) => {
       texts.forEach((el, i) => { el.style.lineHeight = (base[i] * k).toFixed(3); });
