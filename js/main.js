@@ -8,9 +8,9 @@
 
 // 화면에 들어올 때 부드럽게 나타나기
 (function () {
-  const targets = document.querySelectorAll(
-    '.hero-text, .hero-visual, .section-title, .about-card, .skill-card, .project-head, .media-row, .point-card, .story, .tr-head, .tr-item, .contact-list'
-  );
+  const targets = [...document.querySelectorAll(
+    '.hero-text, .hero-visual, .section-title, .about-card, .skill-card, .pcard, .contact-list'
+  )];
   if (!('IntersectionObserver' in window)) return;
   targets.forEach((el) => el.classList.add('reveal'));
   // 소개 카드는 순서대로
@@ -25,60 +25,109 @@
   targets.forEach((el) => io.observe(el));
 })();
 
-// 프로젝트 탭: 누른 프로젝트만 보여 주고, 주소(#safemate 등)로도 바로 열 수 있게
+// 프로젝트 상세 창: 카드나 첫 화면 휴대폰 그림을 누르면 열림. 주소(#safemate 등)로도 바로 열리고, 뒤로 가기로 닫힘
 (function () {
-  const box = document.querySelector('.project-box');
-  const tabs = [...box.querySelectorAll('.project-tabs a')];
-  const panels = tabs.map((t) => document.querySelector(t.hash));
+  const modal = document.querySelector('.project-modal');
+  const dialog = modal.querySelector('.pm-dialog');
+  const scroller = modal.querySelector('.pm-scroll');
+  const nav = modal.querySelector('.pm-nav');
+  const panels = [...modal.querySelectorAll('.project-panels > .project')];
+  const ids = panels.map((p) => `#${p.id}`);
+  const titleOf = (p) => p.querySelector('.project-head h2').firstChild.textContent.trim();
+  let opener = null;   // 닫은 뒤 포커스를 돌려줄 곳
+  let pushed = false;  // 이 창을 열면서 방문 기록을 하나 추가했는지
+  let closeTimer;
+
+  panels.forEach((p) => {
+    const h = p.querySelector('.project-head h2');
+    h.id = `${p.id}-title`;
+  });
 
   const show = (i) => {
-    tabs.forEach((t, n) => {
-      t.setAttribute('aria-selected', n === i);
-      t.tabIndex = n === i ? 0 : -1;
-      panels[n].hidden = n !== i;
-    });
-  };
-  const indexOf = (hash) => tabs.findIndex((t) => t.hash === hash);
-  const toTop = () => {
-    const top = box.getBoundingClientRect().top + window.scrollY - document.querySelector('.nav').offsetHeight;
-    window.scrollTo({ top, behavior: 'instant' });
+    panels.forEach((p, n) => { p.hidden = n !== i; });
+    modal.querySelectorAll('video').forEach((v) => v.pause());
+    dialog.setAttribute('aria-labelledby', `${panels[i].id}-title`);
+    const prev = panels[i - 1], next = panels[i + 1];
+    nav.innerHTML =
+      (prev ? `<a class="prev" href="#${prev.id}"><small>← 이전 프로젝트</small><b>${titleOf(prev)}</b></a>` : '') +
+      (next ? `<a class="next" href="#${next.id}"><small>다음 프로젝트 →</small><b>${titleOf(next)}</b></a>` : '');
+    scroller.scrollTop = 0;
   };
 
-  box.querySelector('.project-tabs').setAttribute('role', 'tablist');
-  tabs.forEach((t, i) => {
-    t.id = `tab-${t.hash.slice(1)}`;
-    t.setAttribute('role', 'tab');
-    t.setAttribute('aria-controls', t.hash.slice(1));
-    panels[i].setAttribute('role', 'tabpanel');
-    panels[i].setAttribute('aria-labelledby', t.id);
-    t.addEventListener('keydown', (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      next.click();
-      next.focus({ preventScroll: true });
-    });
-  });
+  const open = (i) => {
+    clearTimeout(closeTimer);
+    show(i);
+    if (modal.hidden) {
+      const gap = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.paddingRight = gap ? `${gap}px` : '';
+      document.documentElement.classList.add('modal-open');
+      modal.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('open')));
+    }
+    scroller.scrollTop = 0;  // 창이 보이는 상태에서 맨 위로 (숨겨진 동안에는 적용되지 않음)
+    modal.querySelector('.pm-close').focus({ preventScroll: true });
+  };
 
-  // 탭과 첫 화면의 프로젝트 사진 등, 프로젝트로 가는 모든 링크
+  const hide = () => {
+    if (modal.hidden) return;
+    modal.classList.remove('open');
+    modal.querySelectorAll('video').forEach((v) => v.pause());
+    const done = () => {
+      modal.hidden = true;
+      document.documentElement.classList.remove('modal-open');
+      document.documentElement.style.paddingRight = '';
+      if (opener) opener.focus({ preventScroll: true });
+      opener = null;
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) done(); else closeTimer = setTimeout(done, 320);
+  };
+
+  // 닫기: 열면서 기록을 추가했으면 뒤로 가기, 아니면(주소로 바로 들어온 경우) 주소에서 #만 지움
+  const close = () => {
+    if (pushed) { pushed = false; history.back(); return; }
+    history.replaceState(null, '', location.pathname + location.search + '#projects');
+    hide();
+  };
+
   document.addEventListener('click', (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.closest('[data-close]')) { close(); return; }
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     const link = e.target.closest('a[href^="#"]');
-    const i = link ? indexOf(link.hash) : -1;
+    const i = link ? ids.indexOf(link.hash) : -1;
     if (i < 0) return;
     e.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    show(i);
-    toTop();
-  });
-  window.addEventListener('popstate', () => {
-    const i = indexOf(location.hash);
-    if (i >= 0) { show(i); toTop(); }
+    if (modal.hidden) {
+      opener = link;
+      history.pushState({ project: true }, '', link.hash);
+      pushed = true;
+    } else {
+      history.replaceState(history.state, '', link.hash);  // 창 안에서 이전·다음 이동은 기록을 늘리지 않음
+    }
+    open(i);
   });
 
-  const first = indexOf(location.hash);
-  show(Math.max(first, 0));
-  // 브라우저의 기본 이동이 끝난 뒤 탭 위치로 맞춤
-  if (first >= 0) window.addEventListener('load', () => document.fonts.ready.then(() => [100, 600].forEach((ms) => setTimeout(toTop, ms))));
+  window.addEventListener('popstate', () => {
+    const i = ids.indexOf(location.hash);
+    if (i >= 0) { pushed = !!(history.state && history.state.project); open(i); }
+    else { pushed = false; hide(); }
+  });
+
+  // Esc로 닫기, Tab은 창 안에서만 돎
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const items = [...dialog.querySelectorAll('a[href], button, video[controls], [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  const first = ids.indexOf(location.hash);
+  if (first >= 0) {
+    opener = document.querySelector(`.pcard[href="${location.hash}"]`);
+    open(first);
+  }
 })();
