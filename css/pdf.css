@@ -106,13 +106,18 @@ figcaption { margin-top: 1.2mm; font-size: 7.6pt; color: var(--sub); text-align:
 
 /* 트러블 슈팅 카드: 문제 → 해결 → 배운 점 */
 .tr { display: grid; gap: 2.5mm; }
-.tr-card { display: grid; grid-template-columns: 1.15fr 1fr .85fr; border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; }
+.tr-card { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; }
 .tr-card > div { padding: 2.8mm 3.2mm; font-size: 8.5pt; line-height: 1.55; }
 .tr-card > div + div { border-left: 1px solid var(--line); }
 .tr-card .learn { background: var(--navy-soft); }
 .tr-card h4 { font-size: 9.2pt; font-weight: 800; margin-bottom: .8mm; }
 .tr-card .lb { display: block; font-size: 7pt; font-weight: 700; color: var(--faint); margin-bottom: .6mm; }
 .tr-card .learn .lb { color: var(--navy); }
+.tr-card > div + div { background: var(--navy-soft); }
+.tr-card > div + div .lb { color: var(--navy); }
+.tr-card b { color: var(--navy); }
+.more { margin-top: 4mm; padding-top: 2.5mm; border-top: 1px dashed var(--line); font-size: 8.5pt; color: var(--sub); }
+.more a { color: var(--navy); font-weight: 700; text-decoration: none; }
 
 /* 그림 두 장 비교 */
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 2.5mm; }
