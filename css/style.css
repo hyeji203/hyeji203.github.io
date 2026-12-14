@@ -202,7 +202,7 @@ html.modal-open { overflow: hidden; }
 .project-modal.open .pm-dialog { opacity: 1; transform: none; }
 .pm-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 60px 48px; }
 .pm-close {
-  position: absolute; top: 18px; right: 18px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px;
+  position: absolute; top: 10px; right: 14px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px;
   color: var(--text); background: rgba(255, 255, 255, .92); border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
   transition: background .2s, transform .2s;
 }
@@ -212,9 +212,59 @@ html.modal-open { overflow: hidden; }
 .project-panels .project { padding: 52px 0 0; border-top: 0; }
 .project-panels .project[hidden] { display: none; }
 .project-panels .container { max-width: none; padding: 0; }
+/* 상세 창 꾸미기: 프로젝트마다 색, 위쪽 머리글 띠, 따라오는 목차 바 */
+#safemate { --pc: #1e3a8a; --pc-bg: #e8eefb; }
+#refrigerator { --pc: #15803d; --pc-bg: #e7f5ea; }
+#delay { --pc: #4f46e5; --pc-bg: #ecebfd; }
+.pm-scroll { scrollbar-width: thin; scrollbar-color: #d1d5db transparent; }
+.pm-scroll .project { padding-top: 0; --accent: var(--pc); }
+.pm-scroll .project-head {
+  position: relative; max-width: none; margin: 0 -60px; padding: 64px 60px 44px; overflow: hidden;
+  background: linear-gradient(180deg, var(--pc-bg) 0%, color-mix(in srgb, var(--pc-bg) 45%, #fff) 100%);
+  border-bottom: 1px solid color-mix(in srgb, var(--pc) 12%, var(--line));
+}
+.pm-scroll .project-head > :not(.ph-deco) { position: relative; z-index: 1; max-width: 640px; }
+.pm-scroll .proj-eyebrow { margin-top: 0; }
+.pm-scroll .proj-num { color: var(--pc); border-color: color-mix(in srgb, var(--pc) 25%, transparent); }
+.pm-scroll .meta {
+  max-width: 640px; margin-top: 28px; padding: 20px 24px; gap: 16px 28px;
+  background: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .9); border-radius: 18px;
+  box-shadow: 0 10px 30px -18px rgba(17, 24, 39, .25); backdrop-filter: blur(6px);
+}
+.pm-scroll .meta dt { color: var(--pc); opacity: .75; }
+.pm-scroll .links a.demo-btn { background: var(--pc); }
+.ph-deco {
+  position: absolute; right: 72px; bottom: -70px; z-index: 0; display: block; width: 170px; aspect-ratio: 90 / 165;
+  overflow: hidden; background: #fff; border: 5px solid #111827; border-radius: 28px;
+  box-shadow: 0 30px 60px -24px rgba(17, 24, 39, .45); transform: rotate(6deg);
+}
+.ph-deco svg { display: block; width: 100%; height: 100%; }
+.pm-scroll .project-head + .story { margin-top: 56px; }
+.pm-scroll .story > h3::before { content: ""; display: block; width: 28px; height: 4px; margin-bottom: 14px; border-radius: 2px; background: var(--pc); }
+.pm-scroll .tr-head { color: var(--pc); }
+.pm-scroll .tr-head::before { display: none; }
+
+/* 따라오는 목차 바: 머리글을 지나면 위에서 내려옴 */
+.pm-bar { position: sticky; top: 0; z-index: 2; height: 0; margin: 0 -60px; }
+.pm-bar-inner {
+  position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 20px; height: 64px; padding: 0 76px 0 60px;
+  background: rgba(255, 255, 255, .9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(-100%); transition: opacity .25s, transform .3s var(--ease); pointer-events: none;
+}
+.pm-bar.show .pm-bar-inner { opacity: 1; transform: none; pointer-events: auto; }
+.pm-bar-title { flex: none; font-weight: 800; letter-spacing: -.02em; color: var(--pc); }
+.pm-bar-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.pm-bar-links::-webkit-scrollbar { display: none; }
+.pm-bar-links button {
+  flex: none; padding: 7px 14px; font: inherit; font-size: .84rem; font-weight: 600; color: var(--sub);
+  background: none; border: 0; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s;
+}
+.pm-bar-links button:hover { color: var(--text); background: #f3f4f6; }
+.pm-bar-links button.on { color: #fff; background: var(--pc); }
 .pm-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line); }
 .pm-nav a { display: block; padding: 18px 22px; color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s, background .2s; }
 .pm-nav a:hover { background: var(--soft); border-color: #d1d5db; }
+.pm-nav a:hover b { color: var(--pc-next, var(--accent)); }
 .pm-nav a.next { grid-column: 2; text-align: right; }
 .pm-nav small { display: block; font-size: .78rem; color: var(--faint); }
 .pm-nav b { font-size: 1.05rem; }
@@ -401,6 +451,12 @@ html.modal-open { overflow: hidden; }
   .project-modal { padding: 0; }
   .pm-dialog { border-radius: 0; }
   .pm-scroll { padding: 0 20px 36px; }
+  .pm-scroll .project-head { margin: 0 -20px; padding: 56px 20px 32px; }
+  .ph-deco { display: none; }
+  .pm-bar { margin: 0 -20px; }
+  .pm-bar-inner { padding: 0 60px 0 20px; height: 60px; }
+  .pm-bar-title { display: none; }
+  .pm-scroll .meta { padding: 16px 18px; }
   .pm-close { top: 10px; right: 10px; width: 40px; height: 40px; }
   .project-panels .project { padding-top: 44px; }
   .pm-nav { grid-template-columns: 1fr; margin-top: 48px; }
@@ -423,6 +479,9 @@ html.modal-open { overflow: hidden; }
   .project-modal, .project-modal[hidden] { display: block; position: static; padding: 0; }
   .pm-dialog { position: static; width: auto; height: auto; overflow: visible; border-radius: 0; box-shadow: none; opacity: 1; transform: none; }
   .pm-scroll { height: auto; overflow: visible; padding: 0; }
+  .pm-bar, .ph-deco { display: none !important; }
+  .pm-scroll .project-head { margin: 0; padding: 0; background: none; border: 0; }
+  .pm-scroll .meta { background: none; box-shadow: none; padding: 0; border: 0; }
   .project-panels .project, .project-panels .project[hidden] { display: block; padding: 18px 0; }
 }
 

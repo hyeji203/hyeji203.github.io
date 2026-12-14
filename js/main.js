@@ -38,15 +38,94 @@
   let pushed = false;  // 이 창을 열면서 방문 기록을 하나 추가했는지
   let closeTimer;
 
+  // 목차 바: 창 위쪽에 붙어 있다가 머리글을 지나면 나타남
+  const bar = document.createElement('div');
+  bar.className = 'pm-bar';
+  bar.innerHTML = '<div class="pm-bar-inner"><span class="pm-bar-title"></span><div class="pm-bar-links"></div></div>';
+  scroller.prepend(bar);
+  const barTitle = bar.querySelector('.pm-bar-title');
+  const barLinks = bar.querySelector('.pm-bar-links');
+  let marks = [];
+  let target = -1, targetTimer;  // 목차 버튼으로 이동 중인 섹션
+
   panels.forEach((p) => {
     const h = p.querySelector('.project-head h2');
     h.id = `${p.id}-title`;
+    // 머리글 오른쪽에 카드와 같은 휴대폰 그림
+    const art = document.querySelector(`.pcard[href="#${p.id}"] .pcard-phone`);
+    if (art) {
+      const deco = art.cloneNode(true);
+      deco.className = 'ph-deco';
+      deco.setAttribute('aria-hidden', 'true');
+      p.querySelector('.project-head').append(deco);
+    }
   });
+
+  const buildBar = (p) => {
+    barTitle.textContent = titleOf(p);
+    bar.style.setProperty('--pc', getComputedStyle(p).getPropertyValue('--pc'));
+    marks = [...p.querySelectorAll('.story > h3, .tr-head')];
+    barLinks.innerHTML = '';
+    marks.forEach((m) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = m.textContent.trim();
+      b.addEventListener('click', () => {
+        // 이동하는 동안에는 지나가는 섹션을 표시하지 않고, 누른 버튼만 표시
+        target = marks.indexOf(m);
+        setOn(target);
+        clearTimeout(targetTimer);
+        targetTimer = setTimeout(settle, 3000);
+        scroller.scrollTo({ top: topOf(m), behavior: 'smooth' });
+      });
+      barLinks.append(b);
+    });
+  };
+
+  const onScroll = () => {
+    const p = panels.find((x) => !x.hidden);
+    if (!p) return;
+    const head = p.querySelector('.project-head');
+    bar.classList.toggle('show', scroller.scrollTop > head.offsetHeight - 40);
+    if (target >= 0) return;
+    const base = scroller.getBoundingClientRect().top + 120;
+    let on = -1;
+    marks.forEach((m, i) => { if (m.getBoundingClientRect().top <= base) on = i; });
+    setOn(on);
+  };
+  // 버튼 표시만 바꿈. 목차 바를 가로로만 움직여 창 스크롤을 방해하지 않음
+  function setOn(on) {
+    [...barLinks.children].forEach((b, i) => {
+      const was = b.classList.contains('on');
+      b.classList.toggle('on', i === on);
+      if (i === on && !was) {
+        const l = b.offsetLeft - barLinks.offsetLeft, r = l + b.offsetWidth;
+        if (l < barLinks.scrollLeft) barLinks.scrollLeft = l - 8;
+        else if (r > barLinks.scrollLeft + barLinks.clientWidth) barLinks.scrollLeft = r - barLinks.clientWidth + 8;
+      }
+    });
+  }
+  const topOf = (m) => m.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 88;
+  // 이동이 끝나면 위치를 한 번 더 맞춤 (지나가며 사진이 불러와져 길이가 바뀌는 경우)
+  function settle() {
+    if (target < 0) return;
+    clearTimeout(targetTimer);
+    const m = marks[target];
+    target = -1;
+    if (m && Math.abs(m.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 88) > 4) {
+      scroller.scrollTo({ top: topOf(m), behavior: 'instant' });
+    }
+    onScroll();
+  }
+  scroller.addEventListener('scrollend', settle);
+  scroller.addEventListener('scroll', onScroll, { passive: true });
 
   const show = (i) => {
     panels.forEach((p, n) => { p.hidden = n !== i; });
     modal.querySelectorAll('video').forEach((v) => v.pause());
     dialog.setAttribute('aria-labelledby', `${panels[i].id}-title`);
+    buildBar(panels[i]);
+    bar.classList.remove('show');
     const prev = panels[i - 1], next = panels[i + 1];
     nav.innerHTML =
       (prev ? `<a class="prev" href="#${prev.id}"><small>← 이전 프로젝트</small><b>${titleOf(prev)}</b></a>` : '') +
