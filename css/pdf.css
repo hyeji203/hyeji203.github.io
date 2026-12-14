@@ -1,0 +1,148 @@
+/* PDF용 포트폴리오 (dev.html) — A4 세로, 남색 한 가지 색 */
+:root {
+  --ink: #111827; --sub: #4b5563; --faint: #9ca3af; --line: #e5e7eb;
+  --navy: #1e3a8a; --navy-soft: #f1f5f9; --soft: #f8fafc;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Pretendard", "Malgun Gothic", sans-serif; color: var(--ink);
+  background: #e5e7eb; word-break: keep-all; font-size: 9.4pt; line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+b, strong { font-weight: 700; }
+
+.page {
+  position: relative; width: 210mm; height: 297mm; margin: 10mm auto; overflow: hidden;
+  padding: 16mm 18mm 20mm; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .15);
+}
+/* 모든 쪽 왼쪽의 남색 책등 */
+.foot {
+  position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between;
+  padding-top: 2.5mm; border-top: 1px solid var(--line); font-size: 7.6pt; color: var(--faint);
+}
+.foot b { color: var(--navy); font-weight: 700; }
+
+/* 섹션 제목: 주황 네모 + 제목 + 오른쪽 선 */
+.sec { display: flex; align-items: center; gap: 2.5mm; margin: 6mm 0 2.5mm; font-size: 11pt; font-weight: 800; letter-spacing: -.01em; color: var(--navy); }
+.sec::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+p + p { margin-top: 1.5mm; }
+.lead { color: var(--sub); }
+
+/* ───── 표지: 남색 한 장, 글자만 ───── */
+.cover { padding: 22mm 22mm 20mm; background: var(--navy); color: #fff; display: flex; flex-direction: column; }
+.cv-top { display: flex; justify-content: space-between; font-size: 8pt; font-weight: 700; letter-spacing: .22em; color: #a5b4fc; padding-bottom: 3mm; border-bottom: 1px solid rgba(255,255,255,.18); }
+.cv-center { margin-top: auto; margin-bottom: auto; }
+.cv-role { display: inline-block; font-size: 9pt; font-weight: 700; color: #e0e7ff; border: 1px solid rgba(255,255,255,.45); padding: .8mm 3mm; border-radius: 5mm; }
+.cv-title { margin-top: 8mm; font-size: 31pt; line-height: 1.34; font-weight: 800; letter-spacing: -.04em; }
+.cv-title em { font-style: normal; color: #a5b4fc; }
+.cv-name { margin-top: 16mm; padding-top: 6mm; border-top: 1px solid rgba(255,255,255,.6); width: 40mm; font-size: 20pt; font-weight: 800; letter-spacing: .02em; }
+.cv-sub { margin-top: 2mm; font-size: 9.6pt; color: #c7d2fe; }
+.cv-bottom { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 5mm; border-top: 1px solid rgba(255,255,255,.18); }
+.cv-bottom dl { display: grid; gap: 1.8mm; }
+.cv-bottom dl div { display: grid; grid-template-columns: 26mm 1fr; }
+.cv-bottom dt { font-size: 7.8pt; color: #a5b4fc; font-weight: 600; }
+.cv-bottom dd { font-size: 8.8pt; font-weight: 600; }
+.cv-qr { display: block; background: #fff; padding: 2mm; border-radius: 1.5mm; }
+.cv-qr img { display: block; width: 20mm; height: 20mm; }
+
+/* ───── 2쪽 소개 ───── */
+.intro-h { margin-top: 2mm; font-size: 18pt; font-weight: 800; line-height: 1.35; letter-spacing: -.03em; }
+.intro-p { margin-top: 3mm; font-size: 10pt; line-height: 1.75; }
+
+.index { margin-top: 0; list-style: none; border-top: 1.5px solid var(--ink); }
+.index li { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; padding: 4mm 0; border-bottom: 1px solid var(--line); }
+.index .no { font-size: 15pt; font-weight: 800; color: var(--navy); line-height: 1.1; }
+.index h3 { font-size: 11.5pt; font-weight: 800; display: flex; justify-content: space-between; align-items: baseline; }
+.index h3 span { font-size: 7.8pt; font-weight: 500; color: var(--faint); }
+.index p { font-size: 8.8pt; color: var(--sub); margin-top: .6mm; }
+.index .mine { color: var(--navy); font-weight: 600; }
+
+
+table { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+th, td { padding: 2.2mm 2.5mm; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { font-size: 7.8pt; color: var(--faint); font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+.kv th { width: 31mm; color: var(--navy); font-weight: 700; }
+.kv tr:first-child th, .kv tr:first-child td { border-top: 1.5px solid var(--ink); }
+
+/* ───── 프로젝트 쪽 ───── */
+.p-head { display: flex; align-items: center; gap: 3mm; }
+.p-no { background: var(--navy); color: #fff; font-size: 7.8pt; font-weight: 700; letter-spacing: .06em; padding: .8mm 2.8mm; border-radius: 1mm; }
+.p-kind { font-size: 8.6pt; color: var(--sub); font-weight: 600; }
+.p-title { margin-top: 3mm; font-size: 21pt; font-weight: 800; letter-spacing: -.035em; line-height: 1.2; }
+.p-claim { margin-top: 1.5mm; font-size: 10.2pt; color: var(--sub); }
+.p-claim strong { color: var(--ink); }
+.p-meta { display: grid; grid-template-columns: 26mm 30mm 1fr; gap: 0; margin-top: 4.5mm; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p-meta div { padding: 2.2mm 3mm 2.2mm 0; }
+.p-meta div + div { padding-left: 3mm; border-left: 1px solid var(--line); }
+.p-meta dt { font-size: 7.4pt; color: var(--faint); font-weight: 600; }
+.p-meta dd { font-size: 8.8pt; font-weight: 600; margin-top: .3mm; }
+.p-links { margin-top: 2.5mm; font-size: 8.4pt; color: var(--sub); }
+.p-links a { color: var(--navy); font-weight: 600; }
+.p-links span + span::before { content: "·"; margin: 0 2mm; color: var(--faint); }
+.cont { font-size: 7.8pt; color: var(--faint); font-weight: 600; margin-bottom: 1mm; }
+
+/* 숫자 강조 (실제 수치만) */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 4mm; }
+.stats div { border-top: 1.5px solid var(--navy); padding: 2.5mm 2mm 0 0; }
+.stats b { display: block; font-size: 15pt; font-weight: 800; color: var(--navy); line-height: 1.15; letter-spacing: -.02em; }
+.stats b small { font-size: 9pt; font-weight: 700; margin-left: .5mm; }
+.stats span { font-size: 7.8pt; color: var(--sub); line-height: 1.35; display: block; margin-top: .6mm; }
+
+/* 앱 화면 */
+.shots { display: grid; justify-content: center; gap: 7mm; margin-top: 3mm; }
+.shots.four { grid-template-columns: repeat(4, 30mm); }
+.shots.three { grid-template-columns: repeat(3, 30mm); gap: 12mm; }
+.shots img { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border: 1px solid #d1d5db; border-radius: 2.5mm; }
+figcaption { margin-top: 1.2mm; font-size: 7.6pt; color: var(--sub); text-align: center; line-height: 1.35; }
+
+/* 기여한 부분 */
+.mine-table th { width: 33mm; color: var(--navy); font-weight: 700; }
+.mine-table tr:first-child th, .mine-table tr:first-child td { border-top: 1.5px solid var(--ink); }
+
+/* 핵심 구현 */
+.points { list-style: none; display: grid; gap: 2mm; }
+.points li { padding: 2.6mm 3.5mm; background: var(--soft); border-radius: 1.5mm; font-size: 8.9pt; }
+.points b { color: var(--navy); margin-right: 1.5mm; }
+
+/* 트러블 슈팅 카드: 문제 → 해결 → 배운 점 */
+.tr { display: grid; gap: 2.5mm; }
+.tr-card { display: grid; grid-template-columns: 1.15fr 1fr .85fr; border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; }
+.tr-card > div { padding: 2.8mm 3.2mm; font-size: 8.5pt; line-height: 1.55; }
+.tr-card > div + div { border-left: 1px solid var(--line); }
+.tr-card .learn { background: var(--navy-soft); }
+.tr-card h4 { font-size: 9.2pt; font-weight: 800; margin-bottom: .8mm; }
+.tr-card .lb { display: block; font-size: 7pt; font-weight: 700; color: var(--faint); margin-bottom: .6mm; }
+.tr-card .learn .lb { color: var(--navy); }
+
+/* 그림 두 장 비교 */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 2.5mm; }
+.pair img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 1.5mm; }
+
+/* 개선 전/후 */
+.ba { display: grid; grid-template-columns: 27mm 27mm 1fr; gap: 3.5mm 5mm; align-items: center; margin-top: 3mm; }
+.ba img { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border: 1px solid #d1d5db; border-radius: 2.5mm; }
+.ba .txt p { font-size: 9pt; }
+.ba .txt b { display: inline-block; min-width: 9mm; color: var(--faint); }
+.ba .txt p + p b { color: var(--navy); }
+
+/* 구조도 */
+.arch-wrap { margin-top: 1mm; }
+.arch-wrap .arch { display: block; width: 100%; height: auto; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff; }
+  .page { margin: 0; box-shadow: none; break-after: page; }
+}
+
+/* 한 쪽에 들어가도록 간격 조정 */
+.sec { margin: 5mm 0 2mm; }
+.shots.four { grid-template-columns: repeat(4, 25mm); gap: 10mm; }
+.shots.three { grid-template-columns: repeat(3, 26mm); gap: 14mm; }
+.mine-table th, .mine-table td { padding: 1.5mm 2.5mm; }
+.tr { gap: 2mm; }
+.tr-card > div { padding: 2.2mm 3mm; font-size: 8.2pt; line-height: 1.5; }
+.tr-card h4 { font-size: 8.9pt; margin-bottom: .5mm; }
+.p-meta div { padding-top: 1.6mm; padding-bottom: 1.6mm; }
+.p-claim { font-size: 9.8pt; }
+.shots.four.tight { grid-template-columns: repeat(4, 22mm); gap: 12mm; }

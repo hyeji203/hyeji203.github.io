@@ -5,103 +5,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>신혜지 포트폴리오</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="css/sales.css">
-  <style>
-    /* 이 문서에서만 쓰는 배치 */
-    .links { font-size: 8.5pt; color: #555; margin-top: 2mm; }
-    .links a { color: #1f3a8a; text-decoration: none; }
-    h2 { margin-top: 5.5mm; }
-    p + table { margin-top: 2mm; }
-    .overview td:nth-child(3) { white-space: nowrap; }
-    .row-shots { margin: 4mm 0 5mm; }
-    .row-shots.four { grid-template-columns: repeat(4, 33mm); gap: 8mm; }
-    .row-shots.three { grid-template-columns: repeat(3, 27mm); gap: 12mm; }
-    .fix.tr th:nth-child(1) { width: 36%; } .fix.tr th:nth-child(2) { width: 34%; }
-    .row-shots.small { grid-template-columns: repeat(4, 25mm); gap: 13mm; margin: 3mm 0 0; }
-    .row-shots.small img { aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; }
-    .page:has(.small) th, .page:has(.small) td { padding: 1.2mm 2.5mm; }
-    .ba { grid-template-columns: 26mm 26mm 1fr; gap: 4mm 5mm; }
-    .tr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 2mm; }
-    .tr-pair img { width: 100%; border: 1px solid #bbb; }
-    .doc-head .role { font-size: 12pt; font-weight: 600; color: #1f3a8a; margin-left: 2mm; }
-    .overview .mine { display: inline-block; margin-top: 0.8mm; font-size: 8.3pt; color: #1f3a8a; }
-  </style>
+  <link rel="stylesheet" href="css/pdf.css">
 </head>
 <!-- PDF용 A4 6쪽 (웹 포트폴리오 요약) -->
 <body>
 
-<!-- 1쪽 -->
+<!-- 1쪽: 표지 -->
+<section class="page cover">
+  <p class="cv-top"><span>PORTFOLIO</span><span>2026</span></p>
+
+  <div class="cv-center">
+    <p class="cv-role">풀스택 개발자 지원</p>
+    <h1 class="cv-title">서버 로직을 중심으로,<br>화면까지 직접 만들어<br><em>기능을 끝까지 완성합니다.</em></h1>
+    <p class="cv-name">신혜지</p>
+    <p class="cv-sub">경로 탐색 서버 · 실시간 알림 · AI 응답 검증 · 웹·앱 화면</p>
+  </div>
+
+  <div class="cv-bottom">
+    <dl>
+      <div><dt>이메일</dt><dd><a href="mailto:shinhyeji203@gmail.com">shinhyeji203@gmail.com</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/hyeji203">github.com/hyeji203</a></dd></div>
+      <div><dt>웹 포트폴리오</dt><dd><a href="https://hyeji203.github.io">hyeji203.github.io</a></dd></div>
+    </dl>
+    <a class="cv-qr" href="https://hyeji203.github.io"><img src="assets/qr.svg" alt="웹 포트폴리오 QR 코드"></a>
+  </div>
+</section>
+
+<!-- 2쪽: 소개 -->
 <section class="page">
-  <header class="doc-head">
-    <div>
-      <h1>신혜지 <span class="role">풀스택 개발자</span></h1>
-      <p class="contact">컴퓨터소프트웨어학과 · <a href="mailto:shinhyeji203@gmail.com">shinhyeji203@gmail.com</a> · <a href="https://hyeji203.github.io">hyeji203.github.io</a></p>
-    </div>
-  </header>
-
-  <a class="site-box" href="https://hyeji203.github.io">
-    <div>
-      <p class="site-label">웹 포트폴리오</p>
-      <p class="site-url">hyeji203.github.io</p>
-      <p class="site-desc">프로젝트 화면과 내용을 더 크게 볼 수 있습니다. 링크를 누르거나 QR 코드를 찍어 주세요.</p>
-    </div>
-    <img class="qr" src="assets/qr.svg" alt="웹 포트폴리오 QR 코드">
-  </a>
-
-  <p class="intro-title">서버 로직을 중심으로, 화면까지 직접 만들어 기능을 끝까지 완성합니다.</p>
-  <p class="intro">
-    경로 탐색 서버, 실시간 알림 서버, AI 응답을 서버에서 다시 거르는 로직처럼 데이터를 계산하고 검증하는 일을 주로 맡았고,
+  <p class="cont">소개</p>
+  <h2 class="intro-h">주로 서버를 맡고, 그 결과를 보여 주는 화면까지 만듭니다.</h2>
+  <p class="lead intro-p">
+    경로 계산, 실시간 알림, AI 응답을 한 번 더 거르는 로직 등을 만들었고,
     그 결과를 보여 주는 웹·앱 화면도 함께 개발했습니다. 이 포트폴리오에는 프로젝트 3개에서 맡은 부분과 문제를 해결한 과정을 정리했습니다.
   </p>
 
-  <h2>프로젝트</h2>
-  <table class="overview">
-    <thead><tr><th>이름</th><th>내용</th><th>기간</th><th>인원</th><th>주요 기술</th></tr></thead>
-    <tbody>
-      <tr><td>도와줘, 맵! (졸업작품)</td><td>밤길에 덜 위험한 경로를 안내하는 웹 지도 서비스<br><span class="mine">맡은 부분: 경로 탐색 서버, SOS 알림 서버, 지도 데이터 가공, 화면</span></td><td>2026.09 ~ 12</td><td>3명</td><td>React, Spring Boot, MySQL</td></tr>
-      <tr><td>냉장고 요리사</td><td>냉장고 사진으로 재료를 인식해 레시피를 추천하는 앱<br><span class="mine">맡은 부분: 추천·재료 인식 서버, 알레르기 필터링, 앱 화면</span></td><td>2026.05 ~ 06<br>2026.09 ~ 11</td><td style="white-space: nowrap">3명<br>개인 (개선)</td><td>Flutter, Spring Boot, Oracle</td></tr>
-      <tr><td>Delay Detective</td><td>미루는 일의 이유를 묻고 작게 나눠 주는 할 일 앱<br><span class="mine">맡은 부분: 기획, 기술 결정, 검증 (AI 코딩 도구로 구현)</span></td><td>2026.05 ~ 06</td><td>개인</td><td>Flutter, Firebase, Hive</td></tr>
-    </tbody>
-  </table>
+  <h2 class="sec">프로젝트</h2>
+  <ol class="index">
+    <li>
+      <span class="no">01</span>
+      <div>
+        <h3>도와줘, 맵! <span>졸업작품 · 3명 · 2026.09 ~ 12 · 3쪽</span></h3>
+        <p>밤길에 덜 위험한 경로를 안내하는 웹 지도 서비스</p>
+        <p class="mine">맡은 부분: 경로 탐색 서버, SOS 알림 서버, 지도 데이터 가공, 화면</p>
+      </div>
+    </li>
+    <li>
+      <span class="no">02</span>
+      <div>
+        <h3>냉장고 요리사 <span>3명 → 개인 개선 · 2026.05 ~ 11 · 5쪽</span></h3>
+        <p>냉장고 사진으로 재료를 인식해 레시피를 추천하는 앱</p>
+        <p class="mine">맡은 부분: 추천·재료 인식 서버, 알레르기 필터링, 앱 화면</p>
+      </div>
+    </li>
+    <li>
+      <span class="no">03</span>
+      <div>
+        <h3>Delay Detective <span>개인 · 2026.05 ~ 06 · 7쪽</span></h3>
+        <p>미루는 일의 이유를 묻고 작게 나눠 주는 할 일 앱</p>
+        <p class="mine">맡은 부분: 기획, 기술 결정, 검증 (AI 코딩 도구로 구현)</p>
+      </div>
+    </li>
+  </ol>
 
-  <h2>기술</h2>
-  <table class="plain">
+  <h2 class="sec">기술</h2>
+  <table class="kv">
     <tr><th>백엔드</th><td>Spring Boot, Spring Security · JWT, MySQL, Oracle, Firebase Firestore, Hive, WebSocket (STOMP)</td></tr>
     <tr><th>프론트엔드</th><td>React (Vite), Flutter (Dart), Provider, Kakao Map SDK, PWA</td></tr>
     <tr><th>데이터 · AI</th><td>Python (OpenStreetMap · 공공데이터 가공), Gemini Vision, Groq (Llama 3.3)</td></tr>
     <tr><th>테스트 · 도구</th><td>Playwright, Git · GitHub, Claude Code</td></tr>
   </table>
 
-  <h2>학력 · 자격증</h2>
-  <table class="plain">
+  <h2 class="sec">학력 · 자격증</h2>
+  <table class="kv">
     <tr><th>학력</th><td>신구대학교 컴퓨터소프트웨어학과 (2024 ~ 2027)</td></tr>
     <tr><th>자격증</th><td>SQLD (SQL 개발자, 한국데이터산업진흥원)<br>AWS Certified AI Practitioner (2026.09)</td></tr>
     <tr><th>진행 중</th><td>정보처리산업기사 필기 합격 (2026.05), 실기 결과 대기</td></tr>
   </table>
-
-  <p class="page-no">1</p>
+  <div class="foot"><span><b>신혜지</b> · 풀스택 개발자 포트폴리오</span><span>02 / 07</span></div>
 </section>
 
-<!-- 2쪽 -->
+<!-- 3쪽: 도와줘, 맵! -->
 <section class="page">
-  <p class="label">프로젝트 1</p>
-  <h2 class="title">도와줘, 맵!</h2>
-  <p class="meta">졸업작품 · 3인 팀 · 2026.09 ~ 12 · React, Spring Boot, MySQL, WebSocket, Python</p>
-  <p class="links">GitHub: <a href="https://github.com/hyeji203/safemate-map">github.com/hyeji203/safemate-map</a></p>
+  <div class="p-head"><span class="p-no">PROJECT 01</span><span class="p-kind">대표 프로젝트 · 졸업작품</span></div>
+  <h2 class="p-title">도와줘, 맵!</h2>
+  <p class="p-claim">가로등 공공데이터와 사용자의 위험 제보로 밤길 위험도를 계산해, <strong>최단경로와 덜 위험한 안심경로</strong>를 함께 보여 주는 웹 지도 서비스입니다.</p>
+  <dl class="p-meta">
+    <div><dt>기간</dt><dd>2026.09 ~ 12</dd></div>
+    <div><dt>인원</dt><dd>3명</dd></div>
+    <div><dt>기술</dt><dd>React, Spring Boot, MySQL, WebSocket, Python</dd></div>
+  </dl>
+  <p class="p-links"><span>GitHub <a href="https://github.com/hyeji203/safemate-map">github.com/hyeji203/safemate-map</a></span></p>
 
-  <h3>어떤 서비스인가</h3>
-  <p>가로등 공공데이터와 사용자의 위험 제보로 밤길 위험도를 계산해, 최단경로와 덜 위험한 안심경로를 함께 보여 주는 웹 지도 서비스입니다.</p>
-
-  <div class="row-shots four">
-    <figure><img class="phone" src="assets/safemate-map/place_search.png" alt="① 목적지 검색"><figcaption>① 목적지 검색</figcaption></figure>
-    <figure><img class="phone" src="assets/safemate-map/place_card.png" alt="② 출발·도착 지정"><figcaption>② 출발·도착 지정</figcaption></figure>
-    <figure><img class="phone" src="assets/safemate-map/route_overview.png" alt="③ 전체 경로"><figcaption>③ 전체 경로</figcaption></figure>
-    <figure><img class="phone" src="assets/safemate-map/route_compare.png" alt="④ 안심·최단 비교"><figcaption>④ 안심·최단 비교</figcaption></figure>
+  <div class="shots four">
+    <figure><img src="assets/safemate-map/place_search.png" alt="① 목적지 검색"><figcaption>① 목적지 검색</figcaption></figure>
+    <figure><img src="assets/safemate-map/place_card.png" alt="② 출발·도착 지정"><figcaption>② 출발·도착 지정</figcaption></figure>
+    <figure><img src="assets/safemate-map/route_overview.png" alt="③ 전체 경로"><figcaption>③ 전체 경로</figcaption></figure>
+    <figure><img src="assets/safemate-map/route_compare.png" alt="④ 안심·최단 비교"><figcaption>④ 안심·최단 비교</figcaption></figure>
   </div>
 
-  <h3>기여한 부분</h3>
-  <p>3인 팀에서 <b>지도와 경로 탐색, SOS 긴급 알림</b>을 맡아 데이터 가공부터 서버, 화면까지 만들었습니다.</p>
-  <table class="plain">
+  <h3 class="sec">기여한 부분</h3>
+  <p class="lead">3인 팀에서 <b>지도와 경로 탐색, SOS 긴급 알림</b>을 맡아 데이터 가공부터 서버, 화면까지 만들었습니다.</p>
+  <table class="mine-table" style="margin-top:2mm">
     <tr><th>경로 계산</th><td>다익스트라 기반 경로 서버와 길별 위험도 계산식 설계, 두 경로 비교 화면 개발</td></tr>
     <tr><th>보도·횡단보도 경로</th><td>사람이 실제로 걷는 보도로 안내하고, 길을 건너는 위치를 정하는 로직 개발</td></tr>
     <tr><th>지하철 출구 안내</th><td>출구별 경로를 비교해 가장 빠른 출구 안내</td></tr>
@@ -109,55 +114,136 @@
     <tr><th>지도 데이터</th><td>OpenStreetMap과 공공데이터를 Python으로 가공해 도로망·가로등·보행망 생성</td></tr>
     <tr><th>경로 검증 도구</th><td>티맵 보행자 경로와 자동으로 비교해 이상한 구간을 찾는 Python 도구 개발</td></tr>
   </table>
-  <p class="page-no">2</p>
+
+  <h3 class="sec">시스템 구조</h3>
+  <figure class="arch-wrap">
+    <svg class="arch" viewBox="0 0 680 162" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="arch-title">도와줘, 맵! 시스템 구조</title>
+      <desc id="arch-desc">OpenStreetMap과 보안등 공공데이터를 Python으로 가공한 CSV를 Spring Boot 서버가 시작할 때 MySQL에 적재합니다. 서버는 경로 API, 위험도 계산, SOS 알림, 제보·회원·즐겨찾기 API를 제공하고, React 웹은 REST와 WebSocket(STOMP)으로 서버와 통신합니다. 남색은 내가 맡은 부분, 흰색은 팀원 담당입니다.</desc>
+      <defs>
+        <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9ca3af"/></marker>
+      </defs>
+      <style>
+        .arch text { font-family: inherit; }
+        .arch .hd { font-size: 11px; font-weight: 700; fill: #374151; }
+        .arch .t { font-size: 11px; font-weight: 700; text-anchor: middle; }
+        .arch .s { font-size: 9.5px; text-anchor: middle; }
+        .arch .mine rect { fill: #1e3a8a; }
+        .arch .mine text { fill: #fff; }
+        .arch .mine .s { fill: #c7d2fe; }
+        .arch .team rect { fill: #fff; stroke: #d1d5db; }
+        .arch .team text { fill: #6b7280; }
+        .arch .base rect { fill: #f3f4f6; }
+        .arch .base text { fill: #374151; }
+        .arch .base .s { fill: #6b7280; }
+        .arch .box { fill: #fafafa; stroke: #e5e7eb; }
+        .arch .ln { stroke: #9ca3af; stroke-width: 1.2; fill: none; }
+        .arch .lb { font-size: 9px; fill: #6b7280; text-anchor: middle; }
+      </style>
+
+      <!-- 1열: 데이터 준비 -->
+      <text class="hd" x="0" y="11">데이터 준비 (Python)</text>
+      <g class="mine"><rect x="0" y="26" width="150" height="40" rx="6"/><text class="t" x="75" y="43">데이터 가공</text><text class="s" x="75" y="57">OSM·보안등 → 도로망 CSV</text></g>
+      <g class="mine"><rect x="0" y="74" width="150" height="40" rx="6"/><text class="t" x="75" y="91">경로 검증 도구</text><text class="s" x="75" y="105">티맵 보행자 경로와 비교</text></g>
+      <g transform="translate(0 137)">
+        <rect width="11" height="11" rx="2" fill="#1e3a8a"/><text class="lb" x="16" y="9" style="text-anchor:start">내가 맡은 부분</text>
+      </g>
+
+      <!-- 2열: Spring Boot 서버 -->
+      <text class="hd" x="190" y="11">Spring Boot 서버</text>
+      <rect class="box" x="190" y="18" width="300" height="104" rx="8"/>
+      <g class="mine"><rect x="200" y="26" width="136" height="40" rx="6"/><text class="t" x="268" y="43">경로 API</text><text class="s" x="268" y="57">다익스트라 최단·안심</text></g>
+      <g class="mine"><rect x="344" y="26" width="136" height="40" rx="6"/><text class="t" x="412" y="43">위험도 계산</text><text class="s" x="412" y="57">가로등·제보 50m 격자</text></g>
+      <g class="mine"><rect x="200" y="74" width="136" height="40" rx="6"/><text class="t" x="268" y="91">SOS 알림</text><text class="s" x="268" y="105">격자 칸별 STOMP 채널</text></g>
+      <g class="team"><rect x="344" y="74" width="136" height="40" rx="6"/><text class="t" x="412" y="91">제보·회원·즐겨찾기</text><text class="s" x="412" y="105">REST API</text></g>
+
+      <!-- MySQL -->
+      <g class="base"><rect x="260" y="130" width="160" height="30" rx="6"/><text class="t" x="340" y="149">MySQL <tspan class="s" style="font-weight:400">노드·간선·가로등·제보</tspan></text></g>
+      <path class="ln" d="M340 123V128" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"/>
+      <path class="ln" d="M151 46H170V145H256" marker-end="url(#arch-arrow)"/>
+      <text class="lb" x="213" y="140">시작 시 적재</text>
+
+      <!-- 3열: React 웹 -->
+      <text class="hd" x="530" y="11">React 웹 (Vite·PWA)</text>
+      <g class="mine"><rect x="530" y="26" width="150" height="40" rx="6"/><text class="t" x="605" y="43">지도·경로 화면</text><text class="s" x="605" y="57">카카오맵, 두 경로 비교</text></g>
+      <g class="mine"><rect x="530" y="74" width="150" height="40" rx="6"/><text class="t" x="605" y="91">SOS 화면</text><text class="s" x="605" y="105">보내기·받기</text></g>
+      <g class="team"><rect x="530" y="128" width="150" height="32" rx="6"/><text class="t" x="605" y="148">제보·마이페이지 화면</text></g>
+      <path class="ln" d="M492 46H526" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"/>
+      <text class="lb" x="510" y="40">REST</text>
+      <path class="ln" d="M492 94H526" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"/>
+      <text class="lb" x="510" y="88">STOMP</text>
+    </svg>
+  </figure>
+  <div class="foot"><span><b>신혜지</b> · 풀스택 개발자 포트폴리오</span><span>03 / 07</span></div>
 </section>
 
-<!-- 3쪽 -->
+<!-- 4쪽: 도와줘, 맵! 이어서 -->
 <section class="page">
-  <p class="label">프로젝트 1 · 도와줘, 맵!</p>
+  <p class="cont">PROJECT 01 · 도와줘, 맵! (이어서)</p>
 
-  <h3>핵심 구현</h3>
-  <ul>
-    <li><b>안심경로</b> 같은 다익스트라에 비용만 다르게 넣어 두 경로를 한 번에 구합니다. 안심 비용은 도보 비용 × (1 + 2.0 × 위험도)입니다.</li>
-    <li><b>실시간 반영</b> 보고 있는 경로 50m 안에 새 제보가 올라오거나 지워지면 안심경로를 다시 찾습니다.</li>
-    <li><b>위치를 모으지 않는 SOS</b> 받는 사람의 위치를 서버에 저장하지 않도록 지도를 칸으로 나눠 알리고, 정확한 거리는 받는 기기에서 판단합니다.</li>
-  </ul>
-
-  <h3>트러블 슈팅</h3>
-  <table class="fix tr">
-    <thead><tr><th>문제</th><th>해결</th><th>알게 된 점</th></tr></thead>
-    <tbody>
-      <tr><td><b>횡단보도를 여러 번 건너는 경로</b><br>한 번만 건너면 되는 길을 건넜다가 되돌아 건넜고, 경로가 맞는지 판단할 기준도 없었습니다.</td><td>티맵과 비교하는 검증 도구로 37개 구간을 점검하고 횡단 비용과 빠진 횡단보도를 고쳐, 31개 구간이 티맵과 같게 나왔습니다.</td><td>기준을 정하고 검증을 자동화하면 마음 놓고 고칠 수 있다는 것을 배웠습니다.</td></tr>
-      <tr><td><b>4초 넘게 걸리는 위험도 계산</b><br>경로를 요청할 때마다 길 약 1.2만 개를 가로등 약 4,600개와 하나하나 비교했습니다.</td><td>가로등과 제보를 약 50m 격자 칸에 나눠 담고, 길 주변 칸에 있는 것만 비교했습니다.</td><td>하지 않아도 될 계산을 줄이는 것이 효과적이라는 것을 배웠습니다.</td></tr>
-      <tr><td><b>보도를 벗어나는 경로</b><br>도로 가운데 선만 있는 데이터로 보도 위치를 추정해, 복잡한 교차로에서 엉뚱한 곳에 그려졌습니다.</td><td>보도와 횡단보도를 잇는 보행망을 Python으로 직접 만들어 도로망 위에 덮어썼습니다.</td><td>필요한 데이터가 없을 때는 직접 만드는 것이 더 확실할 수 있다는 것을 배웠습니다.</td></tr>
-    </tbody>
-  </table>
-
-  <h3>보행망 데이터 변경 전과 후 (단대오거리)</h3>
-  <div class="tr-pair"><figure><img src="assets/safemate-map/tr_centerline.png" alt="변경 전 데이터"><figcaption>변경 전: 도로 가운데 선만 있는 데이터</figcaption></figure><figure><img src="assets/safemate-map/mine_sidewalk.png" alt="변경 후 보행망"><figcaption>변경 후: 보도(남색)와 건너는 곳(주황색)을 이은 보행망</figcaption></figure></div>
-  <p class="page-no">3</p>
-</section>
-
-<!-- 4쪽 -->
-<section class="page">
-  <p class="label">프로젝트 2</p>
-  <h2 class="title">냉장고 요리사</h2>
-  <p class="meta">3인 팀으로 개발(2026.05 ~ 06) 후 개인 개선(2026.09 ~ 11) · Flutter, Spring Boot, Spring Security(JWT), Oracle, Gemini</p>
-  <p class="links">GitHub: <a href="https://github.com/hyeji203/refrigerator-app-personal">github.com/hyeji203/refrigerator-app-personal</a> · <a href="https://github.com/hyeji203/refrigerator-app">github.com/hyeji203/refrigerator-app</a></p>
-
-  <h3>어떤 서비스인가</h3>
-  <p>냉장고 사진을 찍으면 AI가 재료를 인식하고, 알레르기를 고려해 레시피를 추천하는 모바일 앱입니다. 3인 팀으로 완성한 뒤, 사용자 입장에서 다시 평가하고 고치는 작업을 혼자 이어서 했습니다.</p>
-
-  <div class="row-shots four small">
-    <figure><img class="phone" src="assets/refrigerator-app/after_scan.png" alt="① 냉장고 사진 스캔"><figcaption>① 냉장고 사진 스캔</figcaption></figure>
-    <figure><img class="phone" src="assets/refrigerator-app/mine_list.png" alt="② 재료 목록"><figcaption>② 재료 목록</figcaption></figure>
-    <figure><img class="phone" src="assets/refrigerator-app/after_recipe.png" alt="③ 레시피 상세"><figcaption>③ 레시피 상세</figcaption></figure>
-    <figure><img class="phone" src="assets/refrigerator-app/after_allergy.png" alt="④ 알레르기 선택"><figcaption>④ 알레르기 선택</figcaption></figure>
+  <div class="stats">
+    <div><b>31<small>/ 37</small></b><span>티맵 보행자 경로와 같게 나온 구간</span></div>
+    <div><b>1.2만<small>개</small></b><span>위험도를 계산하는 길 수</span></div>
+    <div><b>50<small>m</small></b><span>가로등·제보를 나눠 담은 격자 칸 크기</span></div>
+    <div><b>500<small>m</small></b><span>SOS 알림을 받는 반경</span></div>
   </div>
 
-  <h3>기여한 부분</h3>
-  <p><b>앱의 첫 버전을 화면부터 서버까지</b> 만들었고, 팀 프로젝트가 끝난 뒤에도 개인 저장소에서 기능을 추가하고 고쳤습니다.</p>
-  <table class="plain">
+  <h3 class="sec">핵심 구현</h3>
+  <ul class="points">
+    <li><b>안심경로</b>같은 다익스트라에 비용만 다르게 넣어 두 경로를 한 번에 구합니다. 안심 비용은 도보 비용 × (1 + 2.0 × 위험도)입니다.</li>
+    <li><b>실시간 반영</b>보고 있는 경로 50m 안에 새 제보가 올라오거나 지워지면 안심경로를 다시 찾습니다.</li>
+    <li><b>위치를 모으지 않는 SOS</b>받는 사람의 위치를 서버에 저장하지 않도록 지도를 칸으로 나눠 알리고, 정확한 거리는 받는 기기에서 판단합니다.</li>
+  </ul>
+
+  <h3 class="sec">트러블 슈팅</h3>
+  <div class="tr">
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>횡단보도를 여러 번 건너는 경로</h4>한 번만 건너면 되는 길을 건넜다가 되돌아 건넜고, 경로가 맞는지 판단할 기준도 없었습니다.</div>
+      <div><span class="lb">해결</span>티맵과 비교하는 검증 도구로 37개 구간을 점검하고 횡단 비용과 빠진 횡단보도를 고쳐, 31개 구간이 티맵과 같게 나왔습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>비교를 자동화해 두니 고친 결과를 숫자로 확인하며 마음 놓고 고칠 수 있었습니다.</div>
+    </div>
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>4초 넘게 걸리는 위험도 계산</h4>경로를 요청할 때마다 길 약 1.2만 개를 가로등 약 4,600개와 하나하나 비교했습니다.</div>
+      <div><span class="lb">해결</span>가로등과 제보를 약 50m 격자 칸에 나눠 담고, 길 주변 칸에 있는 것만 비교했습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>계산을 빠르게 하기보다 안 해도 되는 계산을 줄이는 쪽이 효과가 컸습니다.</div>
+    </div>
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>보도를 벗어나는 경로</h4>도로 가운데 선만 있는 데이터로 보도 위치를 추정해, 복잡한 교차로에서 엉뚱한 곳에 그려졌습니다.</div>
+      <div><span class="lb">해결</span>보도와 횡단보도를 잇는 보행망을 Python으로 직접 만들어 도로망 위에 덮어썼습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>추정으로 메우면 예외가 끝없이 나와, 직접 만드는 편이 더 확실했습니다.</div>
+    </div>
+  </div>
+
+  <h3 class="sec">보행망 데이터 변경 전과 후 (단대오거리)</h3>
+  <div class="pair">
+    <figure><img src="assets/safemate-map/tr_centerline.png" alt="변경 전 데이터"><figcaption>변경 전: 도로 가운데 선만 있는 데이터</figcaption></figure>
+    <figure><img src="assets/safemate-map/mine_sidewalk.png" alt="변경 후 보행망"><figcaption>변경 후: 보도(남색)와 건너는 곳(주황색)을 이은 보행망</figcaption></figure>
+  </div>
+  <div class="foot"><span><b>신혜지</b> · 풀스택 개발자 포트폴리오</span><span>04 / 07</span></div>
+</section>
+
+<!-- 5쪽: 냉장고 요리사 -->
+<section class="page">
+  <div class="p-head"><span class="p-no">PROJECT 02</span><span class="p-kind">팀 프로젝트 · 이후 개인 개선</span></div>
+  <h2 class="p-title">냉장고 요리사</h2>
+  <p class="p-claim">냉장고 사진을 찍으면 AI가 재료를 인식하고, <strong>알레르기를 고려해 레시피를 추천</strong>하는 모바일 앱입니다. 3인 팀으로 완성한 뒤, 사용자 입장에서 다시 평가하고 고치는 작업을 혼자 이어서 했습니다.</p>
+  <dl class="p-meta">
+    <div><dt>기간</dt><dd>2026.05 ~ 06<br>2026.09 ~ 11</dd></div>
+    <div><dt>인원</dt><dd>3명<br>개인 (개선)</dd></div>
+    <div><dt>기술</dt><dd>Flutter, Spring Boot, Spring Security (JWT), Oracle, Gemini</dd></div>
+  </dl>
+  <p class="p-links"><span>GitHub (개인 개선) <a href="https://github.com/hyeji203/refrigerator-app-personal">github.com/hyeji203/refrigerator-app-personal</a></span><span>팀 원본 <a href="https://github.com/hyeji203/refrigerator-app">github.com/hyeji203/refrigerator-app</a></span></p>
+
+  <div class="shots four tight">
+    <figure><img src="assets/refrigerator-app/after_scan.png" alt="① 냉장고 사진 스캔"><figcaption>① 냉장고 사진 스캔</figcaption></figure>
+    <figure><img src="assets/refrigerator-app/mine_list.png" alt="② 재료 목록"><figcaption>② 재료 목록</figcaption></figure>
+    <figure><img src="assets/refrigerator-app/after_recipe.png" alt="③ 레시피 상세"><figcaption>③ 레시피 상세</figcaption></figure>
+    <figure><img src="assets/refrigerator-app/after_allergy.png" alt="④ 알레르기 선택"><figcaption>④ 알레르기 선택</figcaption></figure>
+  </div>
+
+  <h3 class="sec">기여한 부분</h3>
+  <p class="lead"><b>앱의 첫 버전을 화면부터 서버까지</b> 만들었고, 팀 프로젝트가 끝난 뒤에도 개인 저장소에서 기능을 추가하고 고쳤습니다.</p>
+  <table class="mine-table" style="margin-top:2mm">
     <tr><th>AI 레시피 추천</th><td>레시피 목록·상세 화면과 추천 서버 개발, 보유·부족 재료 표시</td></tr>
     <tr><th>냉장고 사진 스캔</th><td>Gemini Vision 재료 인식 서버와 스캔 화면 개발. 사용자가 확인한 뒤 저장</td></tr>
     <tr><th>알레르기 맞춤 추천</th><td>목록에서 고르는 화면과, 알레르기 16종의 관련 재료까지 거르는 서버 로직 개발</td></tr>
@@ -165,82 +251,109 @@
     <tr><th>회원가입·계정 찾기</th><td>실시간 입력 검증과 중복 확인, 이메일 인증코드로 아이디·비밀번호 찾기</td></tr>
   </table>
 
-  <h3>트러블 슈팅</h3>
-  <table class="fix tr">
-    <thead><tr><th>문제</th><th>해결</th><th>알게 된 점</th></tr></thead>
-    <tbody>
-      <tr><td><b>AI가 추천하는 알레르기 재료</b><br>빼 달라고 지시해도 AI가 항상 따른다고 보장할 수 없었고, "우유"만 막으면 치즈나 버터를 놓쳤습니다.</td><td>추천 재료에서 먼저 빼고, AI에게 지시하고, 받은 레시피를 서버에서 다시 거르는 3단계로 막았습니다.</td><td>AI의 응답은 그대로 믿지 않고 코드로 한 번 더 확인해야 한다는 것을 배웠습니다.</td></tr>
-      <tr><td><b>지워지지 않는 예전 레시피</b><br>자동 정리를 넣었지만, 북마크 값이 비어 있는(NULL) 기존 데이터가 조회에서 빠졌습니다.</td><td>값이 0이거나 NULL인 레시피를 모두 찾도록 조회 조건을 고쳤습니다.</td><td>새 데이터뿐 아니라 이미 쌓인 데이터도 확인해야 한다는 것을 배웠습니다.</td></tr>
-      <tr><td><b>영상과 다른 레시피</b><br>AI 레시피에 요리 이름으로 검색한 영상을 붙여서, 영상과 재료·조리법이 달랐습니다.</td><td>영상 설명란을 먼저 확인하고, 없으면 Gemini가 영상을 분석해 레시피를 다시 정리하게 했습니다.</td><td>외부 서비스는 실패할 수 있으므로 대신 보여 줄 것을 준비해야 한다는 것을 배웠습니다.</td></tr>
-    </tbody>
-  </table>
-  <p class="page-no">4</p>
+  <h3 class="sec">트러블 슈팅</h3>
+  <div class="tr">
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>AI가 추천하는 알레르기 재료</h4>빼 달라고 지시해도 AI가 항상 따른다고 보장할 수 없었고, "우유"만 막으면 치즈나 버터를 놓쳤습니다.</div>
+      <div><span class="lb">해결</span>추천 재료에서 먼저 빼고, AI에게 지시하고, 받은 레시피를 서버에서 다시 거르는 3단계로 막았습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>건강과 관련된 기능은 AI에만 맡기지 않고 코드로 한 번 더 걸러야 했습니다.</div>
+    </div>
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>지워지지 않는 예전 레시피</h4>자동 정리를 넣었지만, 북마크 값이 비어 있는(NULL) 기존 데이터가 조회에서 빠졌습니다.</div>
+      <div><span class="lb">해결</span>값이 0이거나 NULL인 레시피를 모두 찾도록 조회 조건을 고쳤습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>새 기능은 이미 쌓여 있는 데이터에서도 확인해야 했습니다.</div>
+    </div>
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>영상과 다른 레시피</h4>AI 레시피에 요리 이름으로 검색한 영상을 붙여서, 영상과 재료·조리법이 달랐습니다.</div>
+      <div><span class="lb">해결</span>영상 설명란을 먼저 확인하고, 없으면 Gemini가 영상을 분석해 레시피를 다시 정리하게 했습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>외부 서비스가 실패할 때 보여 줄 내용까지 미리 정해 둬야 했습니다.</div>
+    </div>
+  </div>
+  <div class="foot"><span><b>신혜지</b> · 풀스택 개발자 포트폴리오</span><span>05 / 07</span></div>
 </section>
 
-<!-- 5쪽 -->
+<!-- 6쪽: 냉장고 요리사 이어서 -->
 <section class="page">
-  <p class="label">프로젝트 2 · 냉장고 요리사</p>
+  <p class="cont">PROJECT 02 · 냉장고 요리사 (이어서)</p>
 
-  <h3>사용성 평가 후 개선</h3>
-  <p>닐슨의 사용성 평가 기준(휴리스틱)으로 13개 화면을 평가하고, 우선순위가 높은 8가지를 앱 화면과 서버 API를 함께 수정해 고쳤습니다. 아래는 그중 3가지입니다.</p>
+  <div class="stats">
+    <div><b>13<small>개</small></b><span>사용성 기준으로 평가한 화면</span></div>
+    <div><b>8<small>가지</small></b><span>우선순위가 높아 고친 문제</span></div>
+    <div><b>16<small>종</small></b><span>관련 재료까지 거르는 알레르기</span></div>
+    <div><b>3<small>단계</small></b><span>알레르기 재료를 막는 단계</span></div>
+  </div>
+
+  <h3 class="sec">사용성 평가 후 개선</h3>
+  <p class="lead">닐슨의 사용성 평가 기준(휴리스틱)으로 13개 화면을 평가하고, 우선순위가 높은 8가지를 앱 화면과 서버 API를 함께 수정해 고쳤습니다. 아래는 그중 3가지입니다.</p>
 
   <div class="ba">
-    <figure><img class="phone" src="assets/refrigerator-app/before_scan.png" alt="개선 전 스캔 화면"><figcaption>개선 전</figcaption></figure>
-    <figure><img class="phone" src="assets/refrigerator-app/after_scan.png" alt="개선 후 스캔 화면"><figcaption>개선 후</figcaption></figure>
-    <div class="shot-text">
+    <figure><img src="assets/refrigerator-app/before_scan.png" alt="개선 전 스캔 화면"><figcaption>개선 전</figcaption></figure>
+    <figure><img src="assets/refrigerator-app/after_scan.png" alt="개선 후 스캔 화면"><figcaption>개선 후</figcaption></figure>
+    <div class="txt">
       <p><b>문제</b> 분석이 얼마나 걸리는지 표시가 없어서 기다리는 동안 멈춘 건지 알 수 없었습니다.</p>
       <p><b>수정</b> 4단계 진행 표시, 업로드 진행률과 경과 시간, 취소 버튼을 넣었습니다. 다른 탭에 갔다 와도 분석 상태가 유지됩니다.</p>
     </div>
-    <figure><img class="phone" src="assets/refrigerator-app/before_allergy.png" alt="개선 전 알레르기 입력 화면"><figcaption>개선 전</figcaption></figure>
-    <figure><img class="phone" src="assets/refrigerator-app/after_allergy.png" alt="개선 후 알레르기 관리 화면"><figcaption>개선 후</figcaption></figure>
-    <div class="shot-text">
+    <figure><img src="assets/refrigerator-app/before_allergy.png" alt="개선 전 알레르기 입력 화면"><figcaption>개선 전</figcaption></figure>
+    <figure><img src="assets/refrigerator-app/after_allergy.png" alt="개선 후 알레르기 관리 화면"><figcaption>개선 후</figcaption></figure>
+    <div class="txt">
       <p><b>문제</b> 알레르기를 쉼표로 직접 입력해서 오타가 나면 필터링이 안 될 수 있었습니다.</p>
       <p><b>수정</b> 목록에서 고르는 방식으로 바꾸고, 서버에서도 알레르기 재료를 레시피 추천에서 빼도록 했습니다.</p>
     </div>
-    <figure><img class="phone" src="assets/refrigerator-app/before_recipe.png" alt="개선 전 레시피 상세 화면"><figcaption>개선 전</figcaption></figure>
-    <figure><img class="phone" src="assets/refrigerator-app/after_recipe.png" alt="개선 후 레시피 상세 화면"><figcaption>개선 후</figcaption></figure>
-    <div class="shot-text">
+    <figure><img src="assets/refrigerator-app/before_recipe.png" alt="개선 전 레시피 상세 화면"><figcaption>개선 전</figcaption></figure>
+    <figure><img src="assets/refrigerator-app/after_recipe.png" alt="개선 후 레시피 상세 화면"><figcaption>개선 후</figcaption></figure>
+    <div class="txt">
       <p><b>문제</b> 필요한 재료 중 무엇이 냉장고에 있는지 알 수 없고, 장바구니에 담으려면 다시 입력해야 했습니다.</p>
       <p><b>수정</b> 냉장고 재료와 비교해 보유·부족을 표시하고, 부족한 재료를 버튼 하나로 장바구니에 담게 했습니다.</p>
     </div>
   </div>
-  <p class="page-no">5</p>
+  <div class="foot"><span><b>신혜지</b> · 풀스택 개발자 포트폴리오</span><span>06 / 07</span></div>
 </section>
 
-<!-- 6쪽 -->
+<!-- 7쪽: Delay Detective -->
 <section class="page">
-  <p class="label">프로젝트 3</p>
-  <h2 class="title">Delay Detective</h2>
-  <p class="meta">개인 프로젝트 · 2026.05 ~ 06 (6주) · Flutter, Provider, Hive, Firebase, Groq, Playwright · AI 코딩 도구 활용</p>
-  <p class="links">체험판: <a href="https://hyeji203.github.io/demo/delay-detective/">hyeji203.github.io/demo/delay-detective</a> · GitHub: <a href="https://github.com/hyeji203/delay-detective">github.com/hyeji203/delay-detective</a></p>
+  <div class="p-head"><span class="p-no">PROJECT 03</span><span class="p-kind">개인 프로젝트 · AI 코딩 도구 활용</span></div>
+  <h2 class="p-title">Delay Detective</h2>
+  <p class="p-claim">미루고 있는 일을 찾아 <strong>AI가 이유를 세 번 묻고</strong>, 답변을 바탕으로 바로 시작할 수 있는 작은 할 일로 나눠 주는 앱입니다.</p>
+  <dl class="p-meta">
+    <div><dt>기간</dt><dd>2026.05 ~ 06 (6주)</dd></div>
+    <div><dt>인원</dt><dd>개인</dd></div>
+    <div><dt>기술</dt><dd>Flutter, Provider, Hive, Firebase, Groq, Playwright</dd></div>
+  </dl>
+  <p class="p-links"><span>체험판 <a href="https://hyeji203.github.io/demo/delay-detective/">hyeji203.github.io/demo/delay-detective</a></span><span>GitHub <a href="https://github.com/hyeji203/delay-detective">github.com/hyeji203/delay-detective</a></span></p>
 
-  <h3>어떤 서비스인가</h3>
-  <p>미루고 있는 일을 찾아 AI가 이유를 세 번 묻고, 답변을 바탕으로 바로 시작할 수 있는 작은 할 일로 나눠 주는 앱입니다.</p>
-
-  <div class="row-shots three">
-    <figure><img class="phone" src="assets/delay-detective/07_tasklist.png" alt="① 마감이 지난 할 일 표시"><figcaption>① 마감이 지난 할 일 표시</figcaption></figure>
-    <figure><img class="phone" src="assets/delay-detective/16_interview.png" alt="② 이유를 묻는 AI 인터뷰"><figcaption>② 이유를 묻는 AI 인터뷰</figcaption></figure>
-    <figure><img class="phone" src="assets/delay-detective/17_result.png" alt="③ 작게 나눈 할 일"><figcaption>③ 작게 나눈 할 일</figcaption></figure>
+  <div class="shots three">
+    <figure><img src="assets/delay-detective/07_tasklist.png" alt="① 마감이 지난 할 일 표시"><figcaption>① 마감이 지난 할 일 표시</figcaption></figure>
+    <figure><img src="assets/delay-detective/16_interview.png" alt="② 이유를 묻는 AI 인터뷰"><figcaption>② 이유를 묻는 AI 인터뷰</figcaption></figure>
+    <figure><img src="assets/delay-detective/17_result.png" alt="③ 작게 나눈 할 일"><figcaption>③ 작게 나눈 할 일</figcaption></figure>
   </div>
 
-  <h3>기여한 부분</h3>
-  <p>코드 작성에는 AI 코딩 도구(Claude Code)를 사용했고, 저는 <b>작업을 나눠 지시하고, 기술을 결정하고, 직접 실행해 문제를 찾는 일</b>을 맡았습니다.</p>
-  <table class="plain">
+  <h3 class="sec">기여한 부분</h3>
+  <p class="lead">코드 작성에는 AI 코딩 도구(Claude Code)를 사용했고, 저는 <b>작업을 나눠 지시하고, 기술을 결정하고, 직접 실행해 문제를 찾는 일</b>을 맡았습니다.</p>
+  <table class="mine-table" style="margin-top:2mm">
     <tr><th>지연 감지</th><td>마감일 다음 날부터 지연으로 보도록 기준을 정리하고 감지 오류 3건 수정</td></tr>
     <tr><th>AI 인터뷰</th><td>질문을 3번으로 제한하고 결과를 JSON으로 받는 흐름 적용</td></tr>
     <tr><th>기술 선택</th><td>프레임워크, 상태 관리, 저장 방식의 대안을 비교한 문서(ADR) 3건 작성</td></tr>
   </table>
 
-  <h3>트러블 슈팅</h3>
-  <table class="fix tr">
-    <thead><tr><th>문제</th><th>해결</th><th>알게 된 점</th></tr></thead>
-    <tbody>
-      <tr><td><b>눌리지 않는 저장 버튼</b><br>자동화 테스트에서 글자를 입력한 뒤에는 숨겨진 입력창이 포커스를 잡아 저장 버튼이 눌리지 않았습니다.</td><td>입력 후에도 눌리는 상단 바에 저장 버튼을 추가했습니다.</td><td>도구의 동작 원리까지 알아야 원인을 찾을 수 있다는 것을 배웠습니다.</td></tr>
-      <tr><td><b>외국어가 섞인 AI 응답</b><br>한국어 답변에 한자, 일본어, 러시아어가 섞여 나왔습니다.</td><td>프롬프트에 규칙을 넣고, 한국어가 아닌 문자를 지우는 처리를 추가했습니다.</td><td>AI 기능에는 결과를 다듬는 처리가 함께 필요하다는 것을 배웠습니다.</td></tr>
-      <tr><td><b>하루 일찍 뜨는 지연 표시</b><br>마감을 시각까지 비교해, 마감 당일 자정이 지나자마자 지연으로 표시되었습니다.</td><td>날짜 단위로 비교해 마감일 다음 날부터 지연으로 보도록 고쳤습니다.</td><td>당연해 보이는 말도 코드로 옮길 때는 기준을 정확히 정해야 한다는 것을 배웠습니다.</td></tr>
-    </tbody>
-  </table>
-  <p class="page-no">6</p>
+  <h3 class="sec">트러블 슈팅</h3>
+  <div class="tr">
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>눌리지 않는 저장 버튼</h4>자동화 테스트에서 글자를 입력한 뒤에는 숨겨진 입력창이 포커스를 잡아 저장 버튼이 눌리지 않았습니다.</div>
+      <div><span class="lb">해결</span>입력 후에도 눌리는 상단 바에 저장 버튼을 추가했습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>도구가 화면을 그리는 방식까지 알아야 원인이 보였습니다.</div>
+    </div>
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>외국어가 섞인 AI 응답</h4>한국어 답변에 한자, 일본어, 러시아어가 섞여 나왔습니다.</div>
+      <div><span class="lb">해결</span>프롬프트에 규칙을 넣고, 한국어가 아닌 문자를 지우는 처리를 추가했습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>프롬프트만으로는 부족해, 응답을 다듬는 처리가 함께 필요했습니다.</div>
+    </div>
+    <div class="tr-card">
+      <div><span class="lb">문제</span><h4>하루 일찍 뜨는 지연 표시</h4>마감을 시각까지 비교해, 마감 당일 자정이 지나자마자 지연으로 표시되었습니다.</div>
+      <div><span class="lb">해결</span>날짜 단위로 비교해 마감일 다음 날부터 지연으로 보도록 고쳤습니다.</div>
+      <div class="learn"><span class="lb">배운 점</span>당연해 보이는 규칙도 코드로 옮기려면 기준부터 정확히 정해야 했습니다.</div>
+    </div>
+  </div>
+  <div class="foot"><span><b>신혜지</b> · 풀스택 개발자 포트폴리오</span><span>07 / 07</span></div>
 </section>
 
 </body>
