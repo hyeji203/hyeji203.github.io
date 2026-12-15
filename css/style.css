@@ -411,7 +411,6 @@ html.modal-open { overflow: hidden; }
 .contact-list span { min-width: 80px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
 .contact-list a { font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; letter-spacing: -.02em; text-decoration: none; border-bottom: 2px solid var(--line); transition: border-color .2s, color .2s; }
 .contact-list a:hover { color: var(--accent); border-color: var(--accent); }
-.footer { padding: 36px 0; color: var(--faint); font-size: .85rem; border-top: 1px solid var(--line); }
 
 /* ───────── 스크롤하면 부드럽게 나타나기 ───────── */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
@@ -468,7 +467,7 @@ html.modal-open { overflow: hidden; }
 /* ───────── 인쇄 ───────── */
 @media print {
   @page { size: A4; margin: 14mm; }
-  .nav, .hero-links, .footer { display: none !important; }
+  .nav, .hero-links { display: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero { padding: 0 0 16px; background: none; }
   .section { padding: 18px 0; }
@@ -488,6 +487,11 @@ html.modal-open { overflow: hidden; }
 /* 도와줘, 맵! 시스템 구조도 */
 .arch-wrap { margin-top: 24px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow-x: auto; }
 .arch-wrap .arch { display: block; width: 100%; min-width: 620px; height: auto; }
+
+/* 도와줘, 맵! ERD */
+.erd-wrap { margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow-x: auto; }
+.erd-wrap a { display: block; cursor: zoom-in; }
+.erd-wrap img { display: block; width: 100%; min-width: 620px; height: auto; }
 
 /* 시연 영상 */
 .video-wrap { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; margin-top: 20px; }

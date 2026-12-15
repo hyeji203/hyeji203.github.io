@@ -387,13 +387,23 @@
     </div>
 
     <div class="story">
+      <h3>데이터베이스 설계 (ERD)</h3>
+      <p>길(edge)마다 <b>risk_weight</b>에 위험도를 저장해 두고, 안심경로를 계산할 때 그대로 씁니다.</p>
+      <figure class="erd-wrap">
+        <a href="assets/safemate-map/erd.png" target="_blank" rel="noopener" title="새 창에서 크게 보기">
+          <img src="assets/safemate-map/erd.png" width="3328" height="1242" alt="도와줘, 맵! ERD: member를 중심으로 favorite, route_favorite, report, report_vote, sos_alert가 1:N으로 연결되고, 도로 그래프 node와 edge(from_node_id, to_node_id), 공공데이터 street_light와 cctv는 독립 테이블입니다" loading="lazy">
+        </a>
+      </figure>
+    </div>
+
+    <div class="story">
       <h3>기여한 부분</h3>
-      <p>3인 팀에서 <b>지도와 경로 탐색, SOS 긴급 알림</b>을 맡았습니다. 제보 등록, 회원, 마이페이지, 즐겨찾기는 팀원이 만들었고, 아래는 제가 직접 만든 기능입니다.</p>
+      <p>3인 팀에서 <b>지도와 경로 탐색, SOS 긴급 알림</b>을 맡았습니다. 제보 등록, 회원, 마이페이지, 즐겨찾기는 팀원이 만들었습니다.</p>
     </div>
     <div class="mine-list">
       <article class="mine-item">
         <div class="mine-media">
-          <figure><img src="assets/safemate-map/route_compare.png" alt="안심경로와 최단경로 비교 화면" loading="lazy"><figcaption>안심경로와 최단경로 비교</figcaption></figure>
+          <figure><img src="assets/safemate-map/route_compare.png" alt="안심경로와 최단경로 비교 화면" loading="lazy"></figure>
         </div>
         <div class="mine-text">
           <p class="mine-num">01</p>
@@ -410,7 +420,7 @@
       </article>
       <article class="mine-item">
         <div class="mine-media">
-          <figure><img src="assets/safemate-map/mine_crosswalk.png" alt="보도를 따라가다 횡단보도로 건너는 경로" loading="lazy"><figcaption>횡단보도 위치를 표시한 경로</figcaption></figure>
+          <figure><img src="assets/safemate-map/mine_crosswalk.png" alt="보도를 따라가다 횡단보도로 건너는 경로" loading="lazy"></figure>
         </div>
         <div class="mine-text">
           <p class="mine-num">02</p>
@@ -497,7 +507,6 @@
 
     <div class="story">
       <h3>동작 흐름</h3>
-      <p>지도 데이터를 준비하는 것부터 안심경로를 화면에 보여 주기까지, 서비스가 동작하는 순서입니다.</p>
       <ol class="steps">
         <li><strong>도로망 만들기</strong><p>OpenStreetMap의 도로 데이터를 Python으로 가공해 교차로는 점(노드), 길은 선(간선)으로 이은 그래프를 만듭니다. 대상 지역은 성남시 일대 약 5.9km × 2.6km입니다.</p></li>
         <li><strong>길마다 위험도 매기기</strong><p>어두움(0~1)과 제보 위험(0~1)을 더해 0~2로 계산합니다. 도로 25m마다 가로등이 1개 있으면 밝은 길로 보고, 제보가 2건 이상이면 제보 위험을 최댓값으로 봅니다.</p></li>
@@ -681,7 +690,7 @@ for (T p : grid.within(minLat, minLng,
     <div class="mine-list">
       <article class="mine-item">
         <div class="mine-media">
-          <figure><img src="assets/refrigerator-app/after_recipe.png" alt="보유 재료와 부족한 재료가 표시된 레시피 상세 화면" loading="lazy"><figcaption>레시피 상세</figcaption></figure>
+          <figure><img src="assets/refrigerator-app/after_recipe.png" alt="보유 재료와 부족한 재료가 표시된 레시피 상세 화면" loading="lazy"></figure>
         </div>
         <div class="mine-text">
           <p class="mine-num">01</p>
@@ -715,7 +724,7 @@ for (T p : grid.within(minLat, minLng,
       </article>
       <article class="mine-item">
         <div class="mine-media">
-          <figure><img src="assets/refrigerator-app/after_allergy.png" alt="알레르기 재료 선택 화면" loading="lazy"><figcaption>알레르기 재료 선택</figcaption></figure>
+          <figure><img src="assets/refrigerator-app/after_allergy.png" alt="알레르기 재료 선택 화면" loading="lazy"></figure>
         </div>
         <div class="mine-text">
           <p class="mine-num">03</p>
@@ -764,7 +773,7 @@ for (T p : grid.within(minLat, minLng,
       </article>
       <article class="mine-item">
         <div class="mine-media">
-          <figure><img src="assets/refrigerator-app/mine_find.png" alt="인증코드 입력 화면" loading="lazy"><figcaption>인증코드 입력</figcaption></figure>
+          <figure><img src="assets/refrigerator-app/mine_find.png" alt="인증코드 입력 화면" loading="lazy"></figure>
         </div>
         <div class="mine-text">
           <p class="mine-num">06</p>
@@ -782,7 +791,6 @@ for (T p : grid.within(minLat, minLng,
 
     <div class="story">
       <h3>동작 흐름</h3>
-      <p>냉장고 사진을 찍는 것부터 레시피를 추천받기까지, 앱이 동작하는 순서입니다.</p>
       <ol class="steps">
         <li><strong>냉장고 촬영</strong><p>Flutter 앱에서 사진을 찍거나 골라 Spring Boot 서버로 보냅니다.</p></li>
         <li><strong>AI 재료 인식</strong><p>Gemini Vision이 사진에서 식재료만 찾아냅니다. 용기나 조리기구는 제외하도록 지시합니다.</p></li>
@@ -973,7 +981,7 @@ if (extracted == null) {
     <div class="mine-list">
       <article class="mine-item">
         <div class="mine-media">
-          <figure><img src="assets/delay-detective/07_tasklist.png" alt="마감이 지난 할 일이 표시된 목록" loading="lazy"><figcaption>지연된 할 일 표시</figcaption></figure>
+          <figure><img src="assets/delay-detective/07_tasklist.png" alt="마감이 지난 할 일이 표시된 목록" loading="lazy"></figure>
         </div>
         <div class="mine-text">
           <p class="mine-num">01</p>
@@ -988,7 +996,7 @@ if (extracted == null) {
       </article>
       <article class="mine-item">
         <div class="mine-media">
-          <figure><img src="assets/delay-detective/16_interview.png" alt="AI가 미루는 이유를 세 번 묻는 인터뷰 화면" loading="lazy"><figcaption>AI 인터뷰 (3번 질문)</figcaption></figure>
+          <figure><img src="assets/delay-detective/16_interview.png" alt="AI가 미루는 이유를 세 번 묻는 인터뷰 화면" loading="lazy"></figure>
         </div>
         <div class="mine-text">
           <p class="mine-num">02</p>
@@ -1005,7 +1013,6 @@ if (extracted == null) {
 
     <div class="story">
       <h3>동작 흐름</h3>
-      <p>미룬 일을 찾아내는 것부터 다시 시작하기까지, 앱이 동작하는 순서입니다.</p>
       <ol class="steps">
         <li><strong>지연 감지</strong><p>마감일이 지났는데 끝나지 않은 일을 자동으로 찾아 목록 맨 위에 올립니다.</p></li>
         <li><strong>AI 인터뷰</strong><p>이전 질문과 답변을 함께 보내 대화가 이어지게 합니다. 지치지 않도록 질문은 세 번으로 제한했습니다.</p></li>
@@ -1146,10 +1153,6 @@ return dueDay.isBefore(today);</code></pre>
 </section>
 
 </main>
-
-<footer class="footer">
-  <div class="container">신혜지</div>
-</footer>
 
 <script src="js/main.js"></script>
 </body>

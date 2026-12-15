@@ -37,7 +37,6 @@
 <section class="page">
   <p class="eyebrow-r">소개</p>
   <h2 class="intro-h">서버를 중심으로, 화면까지 만드는 개발자 신혜지입니다</h2>
-  <p class="lead">세 프로젝트에서 반복해서 맡아 온 일과, 그 일을 확인할 수 있는 쪽을 정리했습니다.</p>
 
   <div class="me">
     <div class="me-top"><span class="me-chip">풀스택 개발자 지원</span><span class="me-tag">서버 로직 중심</span></div>
@@ -69,7 +68,6 @@
 <section class="page">
   <p class="eyebrow-r">프로젝트</p>
   <h2 class="intro-h">대표 프로젝트 요약</h2>
-  <p class="lead">무엇을 맡았고, 어떤 방법을 골랐고, 결과가 어땠는지만 추렸습니다.</p>
 
   <article class="sel">
     <div class="sel-img sm"><img src="assets/safemate-map/route_compare.png" alt="안심경로와 최단경로 비교 화면"><img src="assets/safemate-map/mine_sos_receive.png" alt="SOS 알림을 받은 화면"></div>
@@ -227,7 +225,7 @@
     <li><b>새 제보 반영</b>WebSocket으로 받아 다시 계산</li>
   </ol>
   <p class="formula">안심 비용 = 도보 비용 × (1 + 2.0 × 위험도)<span>도로 종류별 보행 비용: 보행자길 0.9배 ~ 큰 차도 2.0배, 계단 2.5배</span></p>
-  <h3 class="sec">오류 대응 <small>오류가 나도 서비스가 멈추지 않게 만든 처리</small></h3>
+  <h3 class="sec">오류 대응</h3>
   <table class="fail"><thead><tr><th>상황</th><th>처리</th></tr></thead><tr><th>카카오 주소 변환이 2초 안에 오지 않음</th><td>주소 없이 SOS를 먼저 보냅니다. 받는 사람은 좌표로 위치를 봅니다.</td></tr><tr><th>SOS 저장이 취소(롤백)됨</th><td>DB 저장이 끝난 뒤에만 알림을 보내서, 저장되지 않은 SOS는 나가지 않습니다. 한 칸 전송이 실패해도 나머지 칸은 계속 보냅니다.</td></tr><tr><th>SOS 버튼을 연달아 누름</th><td>진행 중인 SOS가 있으면 새로 알리지 않고 그 SOS를 돌려주고, 끝난 지 30초 안이면 429로 막습니다.</td></tr><tr><th>출발지와 도착지를 잇는 길이 없음</th><td>404와 함께 "경로가 없습니다"를 돌려줍니다. 지하철 출구 검색이 실패하면 역 좌표로 경로를 찾습니다.</td></tr></table>
 
   <div class="foot"><span><b>신혜지</b> · 풀스택 개발자 포트폴리오</span><span>05 / 13</span></div>
@@ -408,7 +406,7 @@ for (T p : grid.within(minLat, minLng,
     <tr><th>레시피를 영상 내용으로 다시 정리</th><td>요리 이름으로 찾은 영상만 붙이기</td><td>영상과 재료·조리법이 달랐습니다. 설명란 → Gemini 영상 분석 → 기존 레시피 순서로 대비했습니다.</td></tr>
   </table>
 
-  <h3 class="sec">오류 대응 <small>오류가 나도 서비스가 멈추지 않게 만든 처리</small></h3>
+  <h3 class="sec">오류 대응</h3>
   <table class="fail"><thead><tr><th>상황</th><th>처리</th></tr></thead><tr><th>추천 레시피 3개 중 하나가 실패</th><td>실패한 레시피만 건너뛰고 나머지는 계속 저장합니다.</td></tr><tr><th>AI 답에 이름·재료·조리법이 빠짐</th><td>그 레시피는 버리고 화면에 보여 주지 않습니다.</td></tr><tr><th>유튜브 응답이 없거나 늦음</th><td>영상 없이 레시피만 저장합니다.</td></tr><tr><th>Gemini 사진 분석 오류</th><td>오류 내용을 담아 응답하고, 인식 결과는 저장하지 않습니다.</td></tr></table>
 
   <h3 class="sec">핵심 코드 · 알레르기 3단계 차단</h3>
@@ -555,7 +553,7 @@ recipeDataList = excludeAllergenRecipes(
     <div><h4>직접 실행</h4><p>앱을 실행하며 찾은 감지 오류 3건 수정</p></div>
   </div>
 
-  <h3 class="sec">오류 대응 <small>오류가 나도 서비스가 멈추지 않게 만든 처리</small></h3>
+  <h3 class="sec">오류 대응</h3>
   <table class="fail"><thead><tr><th>상황</th><th>처리</th></tr></thead><tr><th>AI 응답을 JSON으로 읽지 못함</th><td>기본 문구로 대신 보여 줘서 화면이 멈추지 않습니다.</td></tr><tr><th>로그인 토큰 만료(401)</th><td>토큰을 한 번만 새로 받아 다시 요청합니다.</td></tr><tr><th>인터넷이 끊김</th><td>기기 안 대기열에 쌓았다가 연결되면 올리고, 실패하면 다음에 다시 시도합니다.</td></tr></table>
 
   <h3 class="sec">트러블 슈팅</h3>
